@@ -1,0 +1,84 @@
+.top .btn {min-height: 40px; font-size: .9rem; padding: 0 14px}
+.case {max-width: 1000px; padding: 52px 0}
+.case-hero {display: grid; grid-template-columns: 64% 36%; align-items: center; padding-bottom: 40px; border-bottom: 1px solid var(--line)}
+.case-hero .art {height: 280px; border: 0; border-radius: 18px; background-color: transparent; mask-image: radial-gradient(ellipse,black 45%,transparent 74%)}
+.case-hero .art:before {display: none}
+.case h1 {font-size: clamp(3rem,6vw,5rem); letter-spacing: -.065em}
+.case p {font-size: 1.075rem; line-height: 1.7; max-width: 74ch; text-wrap: pretty}
+.case-hero p {max-width: 52ch; font-size: 1.15rem}
+.case-hero .btn {display: inline-flex; margin-top: 22px}
+.case .note {font-size: .85rem; margin-top: 10px}
+.case section {margin: 44px 0}
+.case h2,.case h3 {margin-bottom: 16px}
+.case .kicker {font-size: .79rem; color: var(--accent)}
+.panel {padding: 28px; margin: 26px 0 0}
+.pipeline {display: grid; grid-template-columns: repeat(4,1fr); list-style: none; margin: 28px 0 6px; padding: 0}
+.pipeline li {text-align: center; position: relative; color: var(--muted); font-size: .93rem}
+.pipeline b,.flow b {display: block; color: white; font-size: 1.1rem; margin-bottom: 4px}
+.pipeline svg {display: block; width: 80px; height: 60px; color: var(--accent); margin: 0 auto 14px}
+.pipeline li+li:before {content: "→"; position: absolute; top: 16px; left: -10px; color: var(--accent); font: 1.5rem var(--mono)}
+dl {margin: 26px 0}
+dl div {display: grid; grid-template-columns: 25% 1fr; gap: 14px; border-top: 1px solid var(--line); padding: 20px 0}
+dt {font-weight: 630; color: var(--accent); font-size: 1.125rem}
+dd {margin: 0; color: var(--muted); line-height: 1.7}
+.next,.controls {display: flex; justify-content: space-between; align-items: center; padding-top: 30px; border-top: 1px solid var(--line); color: var(--muted)}
+.next strong {color: var(--accent); margin-left: 6px}
+.next a {padding: 10px 0}
+.next a:hover,#download:hover {text-decoration: underline}
+.flow {display: grid; grid-template-columns: 1fr 12% 1fr; align-items: center; row-gap: 16px; margin-top: 22px; text-align: center}
+.flow div {border: 1px solid #524435; background: #221e1b; padding: 20px 8px; border-radius: 10px; color: var(--muted)}
+.flow div:first-child {grid-row: span 2}
+.flow span {color: var(--accent); font-size: 2rem; transform: rotate(-26deg)}
+.flow span:last-of-type {transform: rotate(26deg)}
+#steps {display: flex; gap: 12px; margin-top: 20px}
+#steps button {border-bottom: 2px solid var(--line); padding: 12px 4px; flex: 1; font-weight: 550; color: var(--muted)}
+#steps button[aria-current="step"],#steps button:hover {border-color: var(--accent); color: var(--accent)}
+.stage {min-height: 340px; padding: 24px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6%; align-items: center}
+.stage p {font-size: 1rem}
+.paper {background: #fff8f0; color: #201523; max-width: 260px; width: 100%; margin: auto; padding: 26px 20px; font: .92rem/1.85 var(--mono); border-radius: 2px; box-shadow: 0 12px 26px #0003; transform: rotate(-2deg)}
+.paper b,.paper time {display: block; text-align: center}
+.paper b {font-size: 1.1rem}
+.paper time,.paper strong {border-bottom: 1px dashed; margin-bottom: 12px; padding-bottom: 10px}
+.paper strong {display: block; margin: 0; padding: 8px 0 0; border-top: 1px dashed; border-bottom: 0}
+.paper span {float: right}
+table,pre {font: .85rem/1.6 var(--mono); color: var(--accent); background: var(--bg); border-radius: 8px; border-spacing: 0}
+td,th {font-weight: 400; text-align: left; padding: 12px; overflow-wrap: anywhere}
+td {text-align: right; color: white}
+pre {margin: 0; padding: 24px 12px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2}
+#download {display: inline-block; color: var(--accent); padding: 12px 0}
+.controls {padding-top: 18px; font-size: .9rem}
+.controls button {min-width: 110px}
+button:disabled {opacity: .5; cursor: default}
+@media (max-width: 760px) {
+  .top {font-size: .85rem}
+  .top .btn {padding: 0 9px; font-size: .8rem}
+  .case {padding: 32px 0}
+  .case-hero {display: block; padding-bottom: 28px}
+  .case-hero .art {display: none}
+  .case h1 {font-size: clamp(2.3rem,10vw,3.2rem)}
+  .case p {font-size: 1rem}
+  .case section {margin: 30px 0}
+  .panel {padding: 18px 15px}
+  .pipeline {grid-template-columns: 1fr; gap: 24px}
+  .pipeline li {text-align: left; padding-left: 94px}
+  .pipeline svg {position: absolute; left: 0; margin: 0; width: 72px; height: 52px}
+  .pipeline li+li:before {content: "↓"; top: -23px; left: 30px; font-size: 1.2rem}
+  dl div {display: block}
+  dt {margin-bottom: 8px}
+  .next {font-size: .9rem}
+  .flow {grid-template-columns: 1fr 1fr; gap: 12px}
+  .flow div:first-child {grid-column: 1/-1; grid-row: auto}
+  .flow span {grid-row: 2; line-height: 1; transform: rotate(120deg)}
+  .flow span:last-of-type {transform: rotate(60deg)}
+  .flow div {font-size: .86rem; height: 100%}
+  .flow b {font-size: .96rem}
+  #steps {gap: 4px; margin-top: 10px}
+  #steps button {font-size: .86rem; padding: 12px 0}
+  .stage {grid-template-columns: minmax(0,1fr); gap: 20px; padding: 20px 0; grid-template-rows: minmax(215px, auto) auto; align-content: start}
+  .stage h3 {font-size: 1.22rem; margin-bottom: 6px}
+  .stage p {font-size: .95rem}
+  .paper {max-width: min(95%, 260px); padding: 16px; font-size: .84rem; line-height: 1.55}
+  td,th {padding: 9px 5px; font-size: .75rem}
+  .controls button {min-width: 80px; padding: 0 10px; font-size: .88rem}
+  .controls {font-size: .8rem}
+}

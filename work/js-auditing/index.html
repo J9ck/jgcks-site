@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J &amp; S Auditing — Jack Doyle</title>
+  <meta name="description" content="Steven Yoc and I built an iOS app that turns photos of receipts into structured data you can open in a spreadsheet.">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case.css">
+  <script defer src="/receipt.js"></script>
+</head>
+<body class="violet">
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
+      <a class="back" href="/#work">← All work</a>
+      <a class="btn" href="/resume">Résumé<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap case">
+    <div class="case-hero">
+      <div>
+        <div class="eyebrow">02 / iOS · Document processing</div>
+        <h1>J &amp; S Auditing</h1>
+        <p>Steven Yoc and I built an iOS app that turns photos of receipts into structured data you can open in a spreadsheet.</p>
+        <a class="btn primary" href="https://apps.apple.com/us/app/j-s-auditing/id6837369265">View on the App Store<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+
+      </div>
+      <div class="art"><img src="/assets/scanner.webp" width="440" height="440" alt=""></div>
+    </div>
+    <section>
+      <h2>From a receipt to a spreadsheet</h2>
+      <p>Copying every amount by hand makes it easy to confuse the subtotal with the total. We used AWS Textract to identify labeled fields in the image, then mapped the values to consistent CSV columns.</p>
+      <div class="panel walkthrough">
+        <p class="kicker">Illustration · synthetic data · no live OCR</p>
+        <div id="steps" hidden>
+          <button aria-controls="receipt">1. Receipt</button>
+          <button aria-controls="fields">2. Fields</button>
+          <button aria-controls="csv">3. CSV</button>
+        </div>
+        <div id="receipt" class="stage">
+          <div class="paper">
+            <b>DEMO COFFEE CO.</b>
+            <time datetime="2026-03-12">03/12/2026</time>
+            <div>2 × Coffee <span>$7.00</span></div>
+            <div>1 × Bagel <span>$3.00</span></div>
+            <div>Subtotal <span>$10.00</span></div>
+            <div>Tax <span>$0.70</span></div>
+            <strong>Total <span>$10.70</span></strong>
+          </div>
+          <div><h3>Photograph a receipt</h3><p>The input is a picture. A person can read the merchant, date, and total at a glance, but those values don’t have spreadsheet columns yet.</p></div>
+        </div>
+        <div id="fields" class="stage">
+          <table aria-label="Illustrative Textract fields">
+            <tbody>
+              <tr><th>VENDOR_NAME</th><td>DEMO COFFEE CO.</td></tr>
+              <tr><th>INVOICE_RECEIPT_DATE</th><td>03/12/2026</td></tr>
+              <tr><th>SUBTOTAL</th><td>$10.00</td></tr>
+              <tr><th>TAX</th><td>$0.70</td></tr>
+              <tr><th>TOTAL</th><td>$10.70</td></tr>
+            </tbody>
+          </table>
+          <div><h3>Identify the fields</h3><p>AWS Textract pairs each value with a field type. In this example, the subtotal and tax are separate from the amount paid.</p></div>
+        </div>
+        <div id="csv" class="stage">
+          <pre tabindex="0" aria-label="Example CSV"><code>vendor,date,subtotal,tax,total
+DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
+          <div><h3>Export one row</h3><p>In this sample export, the date uses year-month-day order and amounts are numeric, ready for spreadsheet calculations.</p>
+            <a id="download" hidden download="sample-receipt.csv">Download sample CSV ↓</a>
+          </div>
+        </div>
+        <div class="controls" hidden>
+          <button id="previous" class="btn">← Back</button>
+          <span role="status" id="progress"></span>
+          <button id="next" class="btn primary">Next →</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>What to check before using the data</h2>
+      <p>A creased receipt or a faint decimal point can change an amount. The export gives you a structured starting point. Compare important totals against the original before relying on them for an audit.</p>
+    </section>
+
+    <div class="next">
+      <a class="back" href="/#work">← All work</a>
+      <a href="/work/prepareri/">Next <strong>PrepareRI →</strong></a>
+    </div>
+  </main>
+</body>
+</html>

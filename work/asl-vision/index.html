@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASL Vision — Jack Doyle</title>
+  <meta name="description" content="A browser prototype that recognizes a limited set of American Sign Language letters and words using a camera.">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case.css">
+</head>
+<body class="mint">
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
+      <a class="back" href="/#work">← All work</a>
+      <a class="btn" href="/resume">Résumé<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap case">
+    <div class="case-hero">
+      <div>
+        <div class="eyebrow">01 / Computer vision</div>
+        <h1>ASL Vision</h1>
+        <p>A browser prototype that recognizes a limited set of American Sign Language letters and words using a camera.</p>
+        <a class="btn primary" href="https://asl.jgcks.com/">Try Live Demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+        <p class="note">The demo opens on a separate site that uses your camera.</p>
+      </div>
+      <div class="art"><img src="/assets/hand.webp" width="440" height="440" alt=""></div>
+    </div>
+    <section>
+      <h2>From a camera frame to text</h2>
+      <p>I use MediaPipe to map visible features to points called landmarks. The recognition model works with their positions and how they change over time. That distinction matters for letters like J and Z, where the path of the hand is part of the sign.</p>
+      <figure class="panel">
+        <figcaption class="kicker">Pipeline diagram · illustrated example</figcaption>
+        <ol class="pipeline">
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <rect x="6" y="6" width="68" height="48" rx="6"/>
+              <path d="M32 46 22 31q-2-6 4-4l7 6-6-17q1-6 5-2l7 15 5-16q4-4 5 2l-3 16q6-6 8 1 6-1 3 6l-6 8Z" fill="currentColor" fill-opacity=".2"/>
+            </svg>
+            <b>Frame</b>Hand in view
+          </li>
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <path d="m40 50-10-9-8-12m18 21-5-20-5-16m10 36 3-20 4-17m-7 37 9-17 1 6m-10 11 15-16-1 6M30 41l5-11h8l6 3 6 1"/>
+              <path d="M40 50h0M30 41h0M22 29h0M35 30h0M30 14h0M43 30h0M47 13h0M49 33h0M50 39h0M55 34h0M54 40h0" stroke-width="5"/>
+            </svg>
+            <b>Landmarks</b>Joint positions
+          </li>
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M17 16h46M17 30h15m-15 14h7" stroke-width="7"/></svg>
+            <b>Prediction</b>Likely letter: V
+          </li>
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true"><text x="18" y="44" font-size="40" fill="currentColor" stroke="none">V</text><path d="M50 43h13" stroke-width="4"/></svg>
+            <b>Text</b>V appears
+          </li>
+        </ol>
+      </figure>
+    </section>
+    <section>
+      <h2>Three ways to sign</h2>
+      <dl>
+        <div><dt>Letters</dt><dd>Try one letter at a time. The recognizer looks at the shape of your hand and tracks motion for J and Z.</dd></div>
+        <div><dt>Spell</dt><dd>Fingerspell a sequence. Individual letter predictions build up a line of text, so you can spell a name or a word outside the word vocabulary.</dd></div>
+        <div><dt>Words</dt><dd>Sign a supported word as a whole. A PyTorch Conformer model uses movement across frames, including hand, pose, and face landmarks, to predict a word.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>Where it can get things wrong</h2>
+      <p>A hand moving out of frame can break a motion trace. A sign outside the vocabulary can look like a familiar one to the model. This limited-vocabulary prototype is for experimentation. It can’t interpret a conversation or replace a qualified ASL interpreter.</p>
+    </section>
+
+    <div class="next">
+      <a class="back" href="/#work">← All work</a>
+      <a href="/work/js-auditing/">Next <strong>J &amp; S Auditing →</strong></a>
+    </div>
+  </main>
+</body>
+</html>

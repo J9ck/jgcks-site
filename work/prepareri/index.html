@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrepareRI — Jack Doyle</title>
+  <meta name="description" content="I built a Python bot that scores career challenges and posts leaderboards in Slack. The same source data supported reporting in Power BI.">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case.css">
+</head>
+<body class="gold">
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
+      <a class="back" href="/#work">← All work</a>
+      <a class="btn" href="/resume">Résumé<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap case">
+    <div class="case-hero">
+      <div>
+        <div class="eyebrow">03 / Data automation</div>
+        <h1>PrepareRI</h1>
+        <p>I built a Python bot that scores career challenges and posts leaderboards in Slack. The same source data supported reporting in Power BI.</p>
+        <a class="btn primary" href="https://www.linkedin.com/in/j9ck">My experience on LinkedIn<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+
+      </div>
+      <div class="art"><img src="/assets/trophy.webp" width="440" height="440" alt=""></div>
+    </div>
+    <section>
+      <h2>One source, two audiences</h2>
+      <p>At Skills for Rhode Island’s Future, I worked on PrepareRI as an AmeriCorps fellow and a data and systems developer. Students needed to see challenge standings in Slack. Program staff needed a broader view of participation.</p>
+      <figure class="panel">
+        <figcaption class="kicker">Data flow · no student records shown</figcaption>
+        <div class="flow">
+          <div><b>Excel on SharePoint</b>Challenge activity</div>
+          <span aria-hidden="true">→</span>
+          <div><b>Python bot → Slack</b>Scores and standings</div>
+          <span aria-hidden="true">→</span>
+          <div><b>Power BI</b>Program reporting</div>
+        </div>
+      </figure>
+    </section>
+    <section>
+      <h2>What I built</h2>
+      <dl>
+        <div><dt>Read the workbook</dt><dd>I connected my Python bot to challenge data kept in an Excel workbook on SharePoint. The team could keep using the workbook as its source of records.</dd></div>
+        <div><dt>Score and publish</dt><dd>The bot applied the challenge scoring rules, ranked the results, and posted a leaderboard in Slack. That put the standings where participants were already communicating.</dd></div>
+        <div><dt>Report to staff</dt><dd>I supported Power BI reporting with the underlying challenge data. Staff could review participation across the program without piecing together individual Slack posts.</dd></div>
+      </dl>
+    </section>
+
+    <div class="next">
+      <a class="back" href="/#work">← All work</a>
+      <a href="/work/asl-vision/">Next <strong>ASL Vision →</strong></a>
+    </div>
+  </main>
+</body>
+</html>
