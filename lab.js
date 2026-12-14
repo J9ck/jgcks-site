@@ -1,12 +1,9 @@
-// A small, on-demand WebGL scene. Coordinates are in desk space, with Y up.
-export function buildBench(shortcuts) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1620;
-  canvas.height = 760;
-  canvas.setAttribute('aria-hidden', 'true'); // The shortcuts are the keyboard controls.
-  const gl = canvas.getContext('webgl', { antialias: true });
-  if (!gl) throw new Error('WebGL unavailable');
+// Loaded only after Enter the Lab. All geometry and materials are local.
+import { workbench } from './workbench.js';
 
+function renderer(canvas) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+  if (!gl) throw new Error('WebGL unavailable');
   const program = gl.createProgram();
   function shader(type, source) {
     const part = gl.createShader(type);
@@ -18,184 +15,280 @@ export function buildBench(shortcuts) {
   }
   shader(gl.VERTEX_SHADER, `
     attribute vec3 position, color;
-    attribute float tool;
-    uniform vec2 angle;
-    uniform float selected;
-    varying vec3 tint;
-    varying float id;
+    attribute float tool, material;
+    attribute vec2 uv;
+    uniform vec3 target;
+    uniform vec2 angle, projection;
+    uniform float distanceToTarget, offsetY, selected, inspected;
+    varying vec3 tint, world;
+    varying float id, surface;
+    varying vec2 coord;
     void main() {
-      vec3 p = position - vec3(0., 1.5, 0.);
-      bool highlight = selected == tool && tool > 0.;
-      if (highlight) p.y += .16;
+      vec3 p = position - target;
       vec2 c = cos(angle), s = sin(angle);
-      p.xz = mat2(c.x, -s.x, s.x, c.x) * p.xz;
+      p.xz = mat2(c.x, s.x, -s.x, c.x) * p.xz;
       p.yz = mat2(c.y, s.y, -s.y, c.y) * p.yz;
-      gl_Position = vec4(p / vec3(9., 4.22, -20.), 1.);
-      tint = color * (highlight ? 1.18 : 1.);
+      float depth = distanceToTarget - p.z;
+      vec2 clip = p.xy * projection;
+      gl_Position = vec4(clip.x, clip.y + offsetY * depth, 1.002 * depth - 0.2, depth);
+      tint = color * (selected == tool && tool > 0. ? 1.14 : 1.);
+      if (inspected > 0. && tool != inspected) tint *= tool == 0. ? .78 : .53;
+      world = position;
+      coord = uv;
+      surface = material;
       id = tool;
     }`);
   shader(gl.FRAGMENT_SHADER, `
-    precision mediump float;
+    precision highp float;
     uniform bool picking;
-    varying vec3 tint;
-    varying float id;
+    varying vec3 tint, world;
+    varying float id, surface;
+    varying vec2 coord;
+    float grain(vec2 p) {
+      return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453);
+    }
     void main() {
-      gl_FragColor = picking ? vec4(id / 4., 0., 0., 1.) : vec4(tint, 1.);
+      if (picking) {
+        gl_FragColor = vec4(id / 5., 0., 0., 1.);
+        return;
+      }
+      vec3 rgb = tint;
+      if (surface > 0.5 && surface < 1.5) {
+        // Walnut grain, running along the length of the bench.
+        float y = world.z + world.y + 0.04 * sin(world.x * 1.7 + world.z);
+        rgb *= .95 + .09 * sin(53. * y) + .05 * sin(137. * y) + .08 * grain(floor(vec2(world.x, y*90.)));
+      } else if (surface > 1.5 && surface < 2.5) {
+        // Anti-static grid and a soft contact shadow under each instrument.
+        vec2 cell = abs(fract(coord * 12.) - .5);
+        vec2 p = 2. * coord - 1.;
+        float edge = max(abs(p.x), abs(p.y));
+        rgb += .043 * smoothstep(.46,.49,max(cell.x,cell.y));
+        rgb *= .40 + .6 * smoothstep(.48, 1.08, length(p * vec2(.96,1.22)));
+        rgb += .12 * smoothstep(.961,.97,edge) * (1.-smoothstep(.974,.985,edge));
+      } else if (surface > 2.5 && surface < 3.5) {
+        // Perforated metal panel, lit from below the top rail.
+        vec2 cell = fract(world.xy * 2.65) - .5;
+        float hole = 1. - smoothstep(.10,.16,length(cell));
+        rgb *= 1. - .7 * hole;
+        rgb += vec3(.38,.23,.14) * pow(coord.y, 6.);
+        rgb *= .52 + .48 * sin(coord.x * 3.14159);
+      } else if (surface > 3.5 && surface < 4.5) {
+        vec2 p = coord - .5;
+        rgb *= 1.34 - 1.5 * dot(p,p);
+        rgb += .024 * sin(coord.y * 320.);
+      } else if (surface > 4.5) {
+        rgb *= .55 + .45 * smoothstep(5.,17.,length(world.xz));
+        rgb = mix(rgb, vec3(.043,.048,.066), smoothstep(16.,44.,length(world.xz)));
+      }
+      vec2 screen = gl_FragCoord.xy;
+      rgb += .016 * (grain(screen) - .5);
+      gl_FragColor = vec4(rgb,1.);
     }`);
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
-
-  const vertices = [];
-  let id = 0;
-  // Each tool is drawn around its own origin, facing slightly toward the center.
-  function point(x, y, z) {
-    const angle = [0, .23, 0, -.23][id];
-    const origin = [0, -5.15, 0, 5.15][id];
-    return [origin + x * Math.cos(angle) + z * Math.sin(angle), y, z * Math.cos(angle) - x * Math.sin(angle)];
-  }
-  function face(a, b, c, d, color, light = 1) {
-    const rgb = [16, 8, 0].map(shift => ((color >> shift) & 255) * light / 255);
-    for (const v of [a, b, c, a, c, d]) vertices.push(...v, ...rgb, id);
-  }
-  function box(x, y, z, w, h, depth, color) {
-    const corner = n => point(x + (n & 1 ? w : -w) / 2,
-      y + (n & 2 ? h : -h) / 2, z + (n & 4 ? depth : -depth) / 2);
-    const [a,b,c,d,e,f,g,k] = Array.from({ length: 8 }, (_, i) => corner(i));
-    face(e,f,k,g,color);
-    face(a,b,d,c,color,.7);
-    face(a,c,g,e,color,.78);
-    face(b,d,k,f,color,.65);
-    face(a,b,f,e,color,.46);
-    face(c,d,k,g,color,1.28);
-  }
-  function lens(radius, z, depth, color) {
-    function ring(i, t) {
-      const angle = i * Math.PI / 12;
-      return point(radius * Math.cos(angle), 1.87 + radius * Math.sin(angle), t);
-    }
-    for (let i = 0; i < 24; i++) {
-      const a = ring(i, z), b = ring(i + 1, z), center = point(0, 1.87, z);
-      face(a,b,center,center,color);
-      face(a,b,ring(i+1,z-depth),ring(i,z-depth),color,.8 + .42 * Math.sin(i * Math.PI / 12));
-    }
-  }
-  const ink = 0x191925, trim = 0x3d3a4b, mint = 0x57ffd2, orange = 0xff833d;
-
-  // Walnut bench with contrasting mats and recessed feet.
-  box(0,-.38,0,16,.62,5.6,0x66362e);
-  for (let i=0; i<8; i++) box(0,-.065,i*.7-2.45,16,.12,.68,i%2 ? 0x894739 : 0x924d3c);
-  for (const x of [-7,7]) box(x,-1,1.8,1,.7,.9,0x34222a);
-  for (const x of [-5.15,0,5.15]) {
-    box(x,.025,0,4.88,.08,4.92,0x292130);
-    box(x,.08,0,4,.04,3.4,0x16141e);
-  }
-
-  // Camera body, viewfinder, aperture rings and glass highlights.
-  id = 1;
-  box(0,.32,-.34,2.7,.43,1.65,trim);
-  box(0,1.84,-.44,3.92,2.26,1.46,0x246960);
-  box(0,2.88,-.44,3.95,.46,1.49,0x54ab96);
-  box(-1.5,1.71,.23,.88,2.1,.75,0x1c4347);
-  for (let n=0; n<7; n++) box(-1.52,1.04+n*.21,.62,.7,.065,.04,0x295757);
-  box(0,3.25,-.5,1.5,.54,1.24,trim);
-  box(0,3.28,.14,1,.31,.15,0xb6fff3);
-  box(-1.42,3.24,-.4,.58,.24,.66,orange);
-  box(1.48,2.35,.33,.31,.2,.08,mint);
-  lens(1.19,.75,.55,ink);
-  lens(1.08,.88,.14,0x55988c);
-  lens(1.02,1.48,.61,0x302e40);
-  lens(.92,1.54,.07,mint);
-  lens(.86,1.59,.06,ink);
-  lens(.7,1.63,.05,0x28526b);
-  lens(.53,1.66,.04,0x152b45);
-  lens(.36,1.68,.03,0x090f24);
-  box(-.28,2.12,1.71,.27,.19,.04,0xabe9ff);
-  box(.34,1.55,1.71,.12,.11,.04,mint);
-
-  // Receipt scanner and a strip of thermal paper.
-  id = 2;
-  box(0,.28,0,3.7,.36,3.14,ink);
-  box(0,.94,0,3.94,1.18,3.34,0x8154bb);
-  box(0,1.64,-.41,3.94,.42,2.53,0xaa7ae1);
-  box(0,1.85,-.38,3.2,.08,.66,ink);
-  box(0,3.06,-.36,2.6,2.36,.08,0xffefdf);
-  box(0,4.23,-.68,2.6,.09,.7,0xf9e4fd);
-  box(0,3.95,-.30,1.35,.12,.05,0x695376);
-  for (let i=0; i<5; i++) {
-    box(-.48,3.6-i*.22,-.31,i%2 ? .8 : 1.2,.072,.04,trim);
-    box(.77,3.6-i*.22,-.31,.48,.072,.04,trim);
-  }
-  for (let i=0; i<18; i++) box(-.92+i*.11,2.28,-.31,i%3 ? .04 : .09,.3,.04,ink);
-  box(0,1,1.69,3.1,.42,.09,0x402658);
-  box(0,1,1.75,2.77,.12,.05,0xe6abff);
-  box(-1.28,1.62,1.21,.62,.2,.49,mint);
-  box(-.53,1.62,1.21,.62,.2,.49,0xe8b7ff);
-
-  // CRT terminal, glowing prompt and a mechanical keyboard.
-  id = 3;
-  box(0,.33,-.83,3.35,.47,2.18,trim);
-  box(0,2.13,-1,3.5,2.96,1.78,0x885447);
-  box(0,2.13,-.03,3.86,3.26,.78,0xce7849);
-  box(0,2.23,.38,3.42,2.46,.18,0x472835);
-  box(0,2.23,.5,3.17,2.23,.15,0x1c1420);
-  for (let i=-2; i<=2; i++) box(-.45-Math.abs(i)*.17,2.23+i*.17,.59,.19,.19,.06,orange);
-  box(.21,1.9,.59,.73,.16,.06,orange);
-  box(1.42,.76,.39,.26,.11,.09,mint);
-  box(0,.22,1.61,3.75,.25,1.22,trim);
-  for (let i=0; i<12; i++) {
-    for (let j=0; j<4; j++) {
-      box(-1.65+i*.3,.39,1.18+j*.28,.26,.16,.23,i===0 || j===3 ? 0xed8252 : 0xffcc9d);
-    }
-  }
-
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-  for (const [key, size, offset] of [['position',3,0], ['color',3,3], ['tool',1,6]]) {
+  gl.clearColor(.043,.048,.066,1);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  for (const [key, size, offset] of [['position',3,0], ['color',3,3], ['tool',1,6], ['material',1,7], ['uv',2,8]]) {
     const location = gl.getAttribLocation(program, key);
     gl.enableVertexAttribArray(location);
-    gl.vertexAttribPointer(location, size, gl.FLOAT, false, 28, offset * 4);
+    gl.vertexAttribPointer(location, size, gl.FLOAT, false, 40, offset * 4);
   }
-  const angle = gl.getUniformLocation(program, 'angle');
-  const selected = gl.getUniformLocation(program, 'selected');
-  const picking = gl.getUniformLocation(program, 'picking');
-  let current = 0;
-  function draw(x = 0, y = 0, active = current, pick = false) {
+  const uniform = key => gl.getUniformLocation(program, key);
+  const target = uniform('target'), angle = uniform('angle'), projection = uniform('projection');
+  const inspected = uniform('inspected');
+  const distance = uniform('distanceToTarget'), selected = uniform('selected');
+  const offset = uniform('offsetY'), picking = uniform('picking');
+  const pixel = new Uint8Array(4);
+  let count;
+  function draw(view, index, active, pick = false) {
+    gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(angle, x * .22, .39 + y * .14);
-    gl.uniform1f(selected, active);
+    gl.uniform2f(projection, 2.6 * canvas.height / canvas.width, 2.6);
+    gl.uniform3f(target, view.x, view.y, view.z);
+    gl.uniform2f(angle, view.yaw, view.pitch);
+    gl.uniform1f(distance, view.distance);
+    gl.uniform1f(offset, view.offset);
+    gl.uniform1f(selected, index+1);
+    gl.uniform1f(inspected, active+1);
     gl.uniform1i(picking, Number(pick));
-    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 7);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+  }
+  return {
+    draw,
+    load(vertices) {
+      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+      count = vertices.length / 10;
+    },
+    // The ID pass uses exactly the same perspective and depth as the visible scene.
+    pick(view, event) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      if (x < 0 || x >= 1 || y < 0 || y >= 1) return -1;
+      const px = Math.floor(x*canvas.width), py = canvas.height-1-Math.floor(y*canvas.height);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(px, py, 1, 1);
+      draw(view, -1, -1, true);
+      gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      gl.disable(gl.SCISSOR_TEST);
+      return Math.round(pixel[0] / 51) - 1;
+    },
+    dispose() {
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  };
+}
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+export function buildBench(bench, buttons, preview, fallback) {
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true'); // All actions have equivalent buttons.
+  const gpu = renderer(canvas);
+  bench.append(canvas);
+  const dock = bench.parentElement.querySelector('.lab-dock');
+  let stacked, stations, view, transition, frame;
+  let active = -1, hover = -1;
+  const pointers = new Map();
+
+  function preset(index) {
+    const aspect = canvas.width / canvas.height;
+    const offset = Math.min(.76, dock.offsetHeight / bench.clientHeight);
+    const fit = (width, height) => 1.3 * Math.max(width / aspect, height / (1 - offset));
+    const station = stations[index];
+    if (station) {
+      return {
+        x: station.x, y: station.y + station.center, z: station.z, yaw: station.angle,
+        pitch: stacked && index < 2 ? .42 : .28, offset, distance: fit(5.55,5.4) + 1
+      };
+    }
+    return {
+      x: 0, y: stacked ? 2.15 : 1.4, z: 0, yaw: 0, pitch: stacked ? .65 : .38, offset,
+      distance: stacked ? fit(11.3,12.5) + 3 : fit(21.9,8.1) + 2
+    };
   }
 
-  // Use a flat color pass for hit testing, independent of viewport and angle.
-  const pixel = new Uint8Array(4);
-  function select(event) {
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    draw(x-.5, y-.5, 0, true);
-    gl.readPixels(Math.floor(x*canvas.width), canvas.height-1-Math.floor(y*canvas.height),
-      1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
-    const tool = Math.round(pixel[0] / 64);
-    draw(x-.5, y-.5, tool || current);
-    canvas.style.cursor = tool ? 'pointer' : 'default';
-    shortcuts.forEach((button, index) => button.classList.toggle('active', tool === index+1));
-    return shortcuts[tool-1];
+  // Draw only when the view changes. A manual gesture interrupts a focus move.
+  function draw(now) {
+    frame = 0;
+    if (transition) {
+      const { start, from, to } = transition;
+      const t = clamp((now-start)/440, 0, 1);
+      const amount = t*t*(3-2*t);
+      for (const key in to) view[key] = from[key] + (to[key]-from[key])*amount;
+      if (t < 1) schedule();
+      else transition = null;
+    }
+    gpu.draw(view, hover >= 0 ? hover : active, active);
   }
-  canvas.onpointermove = select;
-  canvas.onclick = event => select(event)?.click();
-  canvas.onpointerleave = () => {
-    shortcuts.forEach(button => button.classList.remove('active'));
-    draw();
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function highlight(index) {
+    hover = index;
+    canvas.style.cursor = index >= 0 ? 'pointer' : '';
+    buttons.forEach((button, i) => button.classList.toggle('active', i === index));
+  }
+  function focus(index) {
+    active = index;
+    highlight(-1);
+    transition = { start: performance.now(), from: { ...view }, to: preset(index) };
+    schedule();
+  }
+  function resize() {
+    const { clientWidth: w, clientHeight: h } = bench;
+    if (!w || !h) return;
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (w*h)));
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    if (stacked !== (w/h < 1.15)) {
+      stacked = w/h < 1.15;
+      const model = workbench(stacked);
+      stations = model.stations;
+      gpu.load(model.vertices);
+    }
+    view = preset(active);
+    transition = null;
+    gpu.draw(view, active, active);
+  }
+
+  function adjust(yaw, pitch, scale) {
+    transition = null;
+    highlight(-1);
+    view.yaw = clamp(view.yaw + yaw, -1.34, 1.34);
+    view.pitch = clamp(view.pitch + pitch, .06, 1.4);
+    view.distance = clamp(view.distance * scale, 4.5, preset(-1).distance * 1.4);
+    schedule();
+  }
+  function move(action) {
+    if (action === 'left' || action === 'right') adjust(action === 'left' ? -.2 : .2, 0, 1);
+    if (action === 'up' || action === 'down') adjust(0, action === 'up' ? .12 : -.12, 1);
+    if (action === 'in' || action === 'out') adjust(0, 0, action === 'in' ? .84 : 1/.84);
+  }
+  canvas.onwheel = event => {
+    if (event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const delta = event.deltaY * (event.deltaMode ? 16 : 1);
+    adjust(0, 0, Math.exp(clamp(delta * .0016, -.35, .35)));
   };
-  draw();
+
+  const gap = (a,b) => Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+  let tap, lastHover = 0;
+  canvas.onpointerdown = event => {
+    if (event.button !== 0) return;
+    canvas.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, event);
+    tap = pointers.size === 1 ? event : null;
+    canvas.classList.add('dragging');
+  };
+  canvas.onpointermove = event => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) {
+      if (!pointers.size && event.pointerType === 'mouse' && !transition && event.timeStamp-lastHover > 45) {
+        lastHover = event.timeStamp;
+        highlight(gpu.pick(view, event));
+        gpu.draw(view, hover >= 0 ? hover : active, active);
+      }
+      return;
+    }
+    if (tap && gap(tap,event) < 7) return;
+    tap = null;
+    if (pointers.size === 1) {
+      adjust((previous.clientX-event.clientX)*.008, (event.clientY-previous.clientY)*.006, 1);
+    } else if (pointers.size === 2) {
+      const other = [...pointers.values()].find(p => p !== previous);
+      adjust(0, 0, Math.max(10,gap(previous,other)) / Math.max(10,gap(event,other)));
+    }
+    pointers.set(event.pointerId,event);
+  };
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = event => {
+    if (!pointers.delete(event.pointerId)) return;
+    if (!pointers.size) canvas.classList.remove('dragging');
+    if (tap && event.type === 'pointerup' && gap(tap,event) < 7) {
+      const hit = gpu.pick(view,event);
+      gpu.draw(view, active, active);
+      preview(hit === active ? -1 : hit);
+    }
+    tap = null;
+  };
+  canvas.onpointerleave = () => { highlight(-1); schedule(); };
+
+  resize();
+  const observer = new ResizeObserver(resize);
+  observer.observe(bench);
+  canvas.addEventListener('webglcontextlost', fallback, { once: true });
   return {
-    canvas,
-    highlight(index) {
-      current = index + 1;
-      draw();
+    focus, move,
+    dispose() {
+      canvas.removeEventListener('webglcontextlost', fallback);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      highlight(-1);
+      gpu.dispose();
     }
   };
 }

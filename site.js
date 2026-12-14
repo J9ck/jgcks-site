@@ -5,15 +5,18 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const bench = document.querySelector('#bench');
 const status = document.querySelector('#lab-status');
 
-const tools = document.querySelector('.tools');
+const tools = lab.querySelector('.tools');
+const controls = lab.querySelector('.view-controls');
 const buttons = [...tools.querySelectorAll('button')];
-const previews = [...document.querySelectorAll('#lab-preview article')];
+const previews = [...lab.querySelectorAll('#lab-preview article')];
 let scene;
 
 function shortcuts() {
+  scene?.dispose();
   scene = null;
   bench.replaceChildren();
-  tools.hidden = true;
+  lab.classList.remove('exploring');
+  controls.hidden = tools.hidden = true;
   previews.forEach(item => { item.hidden = false; });
   status.textContent = 'Choose a project or talk to Ziggy.';
 }
@@ -21,8 +24,7 @@ function shortcuts() {
 function preview(index) {
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
   previews.forEach((item, i) => { item.hidden = i !== index; });
-  scene?.highlight(index);
-  previews[index]?.scrollIntoView({ block: 'nearest' });
+  scene.focus(index);
 }
 
 buttons.forEach((button, index) => {
@@ -37,22 +39,44 @@ buttons.forEach((button, index) => {
   });
 });
 
+function moveCamera(action) {
+  if (!scene) return;
+  if (action === 'reset') preview(-1);
+  else scene.move(action);
+}
+
+controls.addEventListener('click', event => moveCamera(event.target.closest('button')?.dataset.view));
+lab.addEventListener('keydown', event => {
+  if (!scene || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
+  const action = {
+    ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+    '+': 'in', '=': 'in', '-': 'out', Home: 'reset'
+  }[event.key];
+  if (!action) return;
+  event.preventDefault();
+  moveCamera(action);
+});
+
 async function showBench() {
   if (motion.matches) return shortcuts();
   if (scene) return;
   try {
     const { buildBench } = await import('./lab.js');
     if (motion.matches || !lab.open || scene) return;
-    scene = buildBench(buttons);
-    scene.canvas.addEventListener('webglcontextlost', shortcuts, { once: true });
-    bench.append(scene.canvas);
-    tools.hidden = false;
+    controls.hidden = tools.hidden = false;
+    lab.classList.add('exploring');
+    previews.forEach(item => { item.hidden = true; });
+    status.textContent = matchMedia('(pointer: coarse)').matches
+      ? 'Drag to rotate · Pinch to zoom · Tap to inspect'
+      : 'Drag to rotate · Scroll to zoom · Click to inspect';
+    scene = buildBench(bench, buttons, preview, shortcuts);
     preview(-1);
-    status.textContent = 'Choose an object or its label to preview a project.';
   } catch {
     shortcuts();
   }
 }
+
+lab.addEventListener('close', shortcuts);
 
 if (typeof lab.showModal === 'function') {
   for (const button of document.querySelectorAll('[data-dialog]')) {

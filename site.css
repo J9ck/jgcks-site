@@ -233,47 +233,85 @@ summary {cursor: pointer; font-size: .88rem; color: var(--muted); padding: 10px 
   padding: 0; border: 0; border-radius: 0; background: var(--bg);
 }
 #lab[open] {display: flex; flex-direction: column}
-.lab-top {position: sticky; top: 0; z-index: 1; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 16px 4vw; border-bottom: 1px solid var(--line)}
-.lab-top h2 {font-size: 1.4rem}
-.close-lab {min-height: 40px; padding: 0 14px; font-size: .9rem}
+.lab-top {
+  position: sticky; top: 0; z-index: 1; background: var(--bg); display: flex; align-items: center;
+  justify-content: space-between; gap: 16px; padding: 12px 3vw; border-bottom: 1px solid var(--line);
+}
+.lab-top h2 {font-size: 1.28rem; margin: 0; flex: none}
+.close-lab {min-height: 42px; padding: 0 14px; font-size: .9rem; white-space: nowrap}
 .close-lab span {font: 1.4rem Arial}
+#lab-status {text-align: center; margin: 0; font-size: .88rem; text-wrap: balance}
 .workbench {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 18px 0 max(24px, env(safe-area-inset-bottom));
-  background: radial-gradient(ellipse at 50% 48%, #382428, transparent 68%),
-              radial-gradient(#ffffff10 1px,transparent 1px) center / 24px 24px;
+  flex: 1; position: relative; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #2c2831, #101117 70%);
 }
-#lab-status {text-align: center; text-wrap: balance; padding: 0 20px; margin: 0 0 8px}
-#bench,.tools {width: min(96%, max(580px, calc((100dvh - 340px) * 2.13)))}
-#bench canvas {display: block; width: 100%; height: auto; touch-action: manipulation}
-.tools {display: flex; justify-content: space-evenly; gap: 0}
-.tools button {
-  min-height: 44px; width: 20%; color: #d9d8db; border-radius: 7px; font: .96rem var(--mono);
-  border: 1px solid #494147; background: #181619;
+#bench {position: absolute; inset: 0}
+#bench canvas {display: block; width: 100%; height: 100%; touch-action: none; cursor: grab}
+#bench canvas.dragging {cursor: grabbing}
+.lab-dock {
+  position: relative; padding: 20px 0 max(20px,env(safe-area-inset-bottom)); width: min(96%, 940px);
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; pointer-events: none;
 }
-.tools button:is(:hover,.active,[aria-pressed=true]) {color: var(--orange); border-color: var(--orange)}
-#lab-preview {margin-top: 24px; width: min(92%, 780px); min-height: 132px}
+.lab-dock > * {pointer-events: auto}
+#lab.exploring .workbench {align-items: end; min-height: 350px}
+#lab.exploring .lab-dock {padding-top: 0}
+.tools,.view-controls,#lab-preview article {
+  background: #121317f7; border: 1px solid #44454d; border-radius: 15px;
+  box-shadow: 0 8px 28px #0004;
+}
+.tools,.view-controls {display: flex; padding: 5px; gap: 4px}
+.lab-dock :is(.tools,.view-controls) button {
+  min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center;
+  gap: 9px; font-weight: 540; font-size: .9rem; border-radius: 10px; color: #dfdfe5;
+}
+.lab-dock :is(.tools,.view-controls) button:focus-visible {outline-offset: 0}
+.lab-dock :is(.tools,.view-controls) button:is(:hover,.active,[aria-pressed=true]) {background: #2c2d35; color: var(--accent)}
+.tools button {flex: auto}
+.tools svg {color: var(--accent)}
+.view-controls [data-view="reset"] {padding: 0 10px; white-space: nowrap}
+.view-controls [data-view="out"] {margin-left: 5px}
+#lab-preview {grid-row: 1; grid-column: 1/-1; width: min(100%, 760px); justify-self: center}
+#lab-preview:not(:has(article:not([hidden]))) {display: none}
 #lab-preview article {
-  background: var(--surface); border: 1px solid #3c353b; border-radius: 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 24px; border-left: 3px solid var(--accent);
 }
 #lab-preview article:not([hidden]) ~ article {margin-top: 14px}
 #lab-preview h3 {font-size: 1.23rem}
-#lab-preview p {margin: 6px 0 0; text-wrap: pretty}
-#lab-preview :is(a,button) {color: var(--orange); font-weight: 550; padding: 10px 0; flex: none}
+#lab-preview p {margin: 5px 0 0; font-size: .94rem; text-wrap: pretty}
+#lab-preview :is(a,button) {color: var(--accent); font-weight: 570; padding: 10px 0; flex: none}
 #lab-preview button {font-family: var(--mono)}
-@media (max-width: 700px) {
-  .lab-top h2 {font-size: 1.15rem; margin: 0; gap: 7px}
+@media (max-width: 930px) {
+  .tools button {flex-direction: column; padding: 5px 0}
+  .lab-dock .tools button {font-size: .78rem; gap: 5px}
+}
+@media (max-width: 730px) {
+  .lab-top {padding: 10px 4vw; flex-wrap: wrap; gap: 8px}
+  .lab-top h2 {font-size: 1.15rem}
   .lab-top img {width: 23px}
-  .lab-top {padding: 12px 5%}
-  .workbench {padding-top: 24px}
-  #bench {width: 100%}
-  .tools {width: 94%}
-  .tools button {font-size: .85rem; width: 30%}
-  #lab-preview {min-height: 190px}
-  #lab-preview article {display: block; padding: 18px 18px 8px}
-  #lab-preview :is(a,button) {display: inline-block; margin-top: 4px}
-  #lab-status {margin-bottom: 12px}
+  #lab-status {order: 1; width: 100%; font-size: .8rem}
+  .lab-dock {width: min(95%, 510px); grid-template-columns: 1fr; gap: 9px; padding-bottom: max(12px,env(safe-area-inset-bottom))}
+  .view-controls {grid-row: 2; justify-self: center; gap: 1px}
+  .lab-dock .view-controls [data-view="reset"] {font-size: .81rem; padding: 0 7px}
+  .tools {grid-row: 3}
+  .lab-dock .tools button {font-size: clamp(.65rem, 2.95vw, .8rem); letter-spacing: -.025em}
+  #lab-preview article {display: block; padding: 14px 16px 4px}
+  #lab-preview :is(a,button) {display: inline-block; font-size: .89rem}
+  #lab-preview h3 {font-size: 1.08rem}
+  #lab-preview p {font-size: .875rem}
+  #lab.exploring .workbench {min-height: 460px}
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .lab-top {padding: 4px 2vw}
+  #lab-status {display: none}
+  #lab.exploring .workbench {min-height: 265px}
+  #lab.exploring .lab-dock {width: 98%; grid-template-columns: 1fr auto; gap: 4px; padding-bottom: 4px}
+  .tools,.view-controls {grid-row: 2; padding: 2px; gap: 1px}
+  .lab-dock .tools button {font-size: .68rem; gap: 3px; line-height: 1}
+  .lab-dock .view-controls button {min-width: 36px; font-size: .76rem}
+  .view-controls [data-view="reset"] {padding: 0 6px}
+  #lab-preview article {display: flex; padding: 3px 16px; gap: 10px}
+  #lab-preview p {display: none}
 }
 
 @media (min-width: 761px) and (max-height: 850px) {
