@@ -6,7 +6,9 @@
   <title>Jack Doyle — Software Engineer</title>
   <meta name="description" content="Jack Doyle, software engineer in Rhode Island. Explore my computer vision, iOS, and data automation projects, or read my résumé.">
   <meta name="theme-color" content="#0b0c0e">
-  <meta property="og:image" content="https://www.jgcks.com/assets/desk.webp">
+  <meta property="og:title" content="Jack Doyle — Software Engineer">
+  <meta property="og:description" content="Project notes on ASL recognition, iOS receipt scanning, and data automation.">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="/assets/mark.svg">
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
@@ -28,54 +30,51 @@
   <main class="wrap">
     <section class="hero" aria-label="Introduction">
       <div class="intro">
-        <div class="eyebrow">Software Engineer</div>
+        <div class="eyebrow">Software engineer <span>Providence, RI</span></div>
         <h1>Jack Doyle<span aria-hidden="true">_</span></h1>
-        <p>I build computer vision tools, iOS apps, and automated reporting systems.</p>
+        <p>I build computer vision tools, iOS apps, and data pipelines.</p>
         <div class="actions">
           <a class="btn primary" href="/resume"><svg aria-hidden="true"><use href="/assets/icons.svg#file"/></svg>Résumé<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
           <a class="btn" href="https://github.com/J9ck"><svg aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/j9ck"><svg aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+          <button class="ziggy-button" data-dialog="ziggy" hidden><span aria-hidden="true">&gt;</span> ask ziggy</button>
         </div>
       </div>
-      <img class="desk" src="/assets/desk.webp" width="1350" height="760" fetchpriority="high" alt="Pixel art of a cat and a computer overlooking a city at sunset">
     </section>
 
-    <section id="work">
+    <section id="work" aria-labelledby="work-title">
       <div class="section-title">
-        <h2>Selected work</h2>
+        <h2 id="work-title">Project notebook</h2>
         <a href="#more">More work <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
       </div>
-      <div class="projects">
-        <a class="card mint" href="/work/asl-vision/">
-          <div class="art"><img src="/assets/hand.webp" alt="" width="440" height="440"></div>
-          <div class="summary">
-            <h3>ASL Vision <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></h3>
-            <p>A live browser demo that reads ASL letters and words.</p>
-            <div class="tags"><span>MediaPipe</span><span>PyTorch</span><span>Web</span></div>
+      <article class="feature">
+        <div class="feature-copy">
+          <div class="kicker">01 / Featured project</div>
+          <h3>ASL Vision</h3>
+          <p>My browser prototype reads a limited set of ASL letters and words from video.</p>
+          <div class="project-links">
+            <a href="/work/asl-vision/">Read case study <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+            <a href="https://asl.jgcks.com/">Try Live Demo <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
           </div>
-        </a>
-        <a class="card violet" href="/work/js-auditing/">
-          <div class="art"><img src="/assets/scanner.webp" alt="" width="440" height="440"></div>
-          <div class="summary">
-            <h3>J &amp; S Auditing <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></h3>
-            <p>A receipt-to-CSV scanner for iOS, available on the App Store.</p>
-            <div class="tags"><span>iOS</span><span>AWS Textract</span><span>CSV</span></div>
-          </div>
-        </a>
-        <a class="card gold" href="/work/prepareri/">
-          <div class="art"><img src="/assets/trophy.webp" alt="" width="440" height="440"></div>
-          <div class="summary">
-            <h3>PrepareRI <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></h3>
-            <p>Automated Slack leaderboards for student career challenges.</p>
-            <div class="tags"><span>Python</span><span>Slack</span><span>Power BI</span></div>
-          </div>
-        </a>
-      </div>
+        </div>
+        <figure class="diagram">
+          <img src="/assets/landmarks.svg" width="420" height="206" alt="A diagram of 21 hand landmarks with the index and middle fingers extended. The model predicts the letter V.">
+          <figcaption>Fig. 01 &nbsp; / &nbsp; Letter recognition diagram</figcaption>
+        </figure>
+      </article>
+      <a class="entry" href="/work/js-auditing/">
+        <span class="number">02</span>
+        <h3>J &amp; S Auditing</h3>
+        <p>iOS receipt scanner on the App Store.</p>
+        <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+      </a>
+      <a class="entry" href="/work/prepareri/">
+        <span class="number">03</span>
+        <h3>PrepareRI</h3>
+        <p>Slack leaderboards built with Python.</p>
+        <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+      </a>
     </section>
-    <div class="ask-row">
-      <span>Questions about my work?</span>
-      <button class="btn ziggy-button" data-dialog="ziggy" hidden><img src="/assets/ziggy.svg" width="23" height="23" alt="">Ask Ziggy</button>
-    </div>
 
     <section id="more" class="lower">
       <div class="section-title"><h2>More work</h2></div>
@@ -111,20 +110,38 @@
   <footer class="wrap">© Jack Doyle <a href="#">Back to top ↑</a></footer>
 
   <dialog id="lab" aria-labelledby="lab-title">
-    <form method="dialog"><button class="close" aria-label="Close lab">×</button></form>
-    <h2 id="lab-title">The Lab</h2>
-    <p id="lab-status" role="status">Choose a tool on the workbench or use the shortcuts below.</p>
-    <div id="bench"></div>
-    <div class="tools">
-      <a class="btn" href="/work/asl-vision/"><small>Camera</small> ASL Vision</a>
-      <a class="btn" href="/work/js-auditing/"><small>Scanner</small> J &amp; S Auditing</a>
-      <button class="btn" data-dialog="ziggy"><small>Terminal</small> Ask Ziggy</button>
+    <div class="lab-top">
+      <h2 id="lab-title"><img src="/assets/mark.svg" width="30" height="30" alt="">The Lab</h2>
+      <form method="dialog"><button class="btn close-lab">Exit Lab <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="workbench">
+      <p id="lab-status" role="status">Choose a tool to explore the projects or talk to Ziggy.</p>
+      <div id="bench"></div>
+      <div class="tools" role="group" aria-label="Preview a project" hidden>
+        <button aria-controls="lab-preview" aria-pressed="false">Camera</button>
+        <button aria-controls="lab-preview" aria-pressed="false">Scanner</button>
+        <button aria-controls="lab-preview" aria-pressed="false">Terminal</button>
+      </div>
+      <div id="lab-preview" aria-live="polite">
+        <article>
+          <div><h3>ASL Vision</h3><p>Follow a hand from a camera frame to a letter prediction.</p></div>
+          <a href="/work/asl-vision/">Read case study →</a>
+        </article>
+        <article>
+          <div><h3>J &amp; S Auditing</h3><p>Step through a sample receipt, its extracted fields, and the final CSV.</p></div>
+          <a href="/work/js-auditing/">Read case study →</a>
+        </article>
+        <article>
+          <div><h3>Ziggy</h3><p>Ask about the code behind these projects or find Jack’s résumé.</p></div>
+          <button data-dialog="ziggy">&gt; ask ziggy</button>
+        </article>
+      </div>
     </div>
   </dialog>
   <dialog id="ziggy" aria-labelledby="ziggy-title">
     <form method="dialog"><button class="close" aria-label="Close Ziggy">×</button></form>
-    <h2 id="ziggy-title"><img src="/assets/ziggy.svg" width="30" height="30" alt=""> Ask Ziggy</h2>
-    <p>Explore Jack’s work. Choose a question or ask your own.</p>
+    <h2 id="ziggy-title"><span aria-hidden="true">&gt;</span> ask ziggy</h2>
+    <p>Hey, I’m Ziggy. What do you want to know about Jack’s work?</p>
     <div id="questions"></div>
     <div id="answer" role="status"></div>
     <form id="ask">

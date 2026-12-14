@@ -5,21 +5,50 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const bench = document.querySelector('#bench');
 const status = document.querySelector('#lab-status');
 
+const tools = document.querySelector('.tools');
+const buttons = [...tools.querySelectorAll('button')];
+const previews = [...document.querySelectorAll('#lab-preview article')];
+let scene;
+
 function shortcuts() {
+  scene = null;
   bench.replaceChildren();
-  status.textContent = 'Choose a tool to explore the projects or talk to Ziggy.';
+  tools.hidden = true;
+  previews.forEach(item => { item.hidden = false; });
+  status.textContent = 'Choose a project or talk to Ziggy.';
 }
+
+function preview(index) {
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  previews.forEach((item, i) => { item.hidden = i !== index; });
+  scene?.highlight(index);
+  previews[index]?.scrollIntoView({ block: 'nearest' });
+}
+
+buttons.forEach((button, index) => {
+  button.addEventListener('click', () => preview(index));
+  button.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    const next = (index + step + buttons.length) % buttons.length;
+    buttons[next].focus();
+    preview(next);
+  });
+});
 
 async function showBench() {
   if (motion.matches) return shortcuts();
-  if (bench.firstChild) return;
+  if (scene) return;
   try {
     const { buildBench } = await import('./lab.js');
-    if (motion.matches || !lab.open || bench.firstChild) return;
-    status.textContent = 'Select an object on the workbench or use the shortcuts below.';
-    const canvas = buildBench([...lab.querySelectorAll('.tools .btn')]);
-    canvas.addEventListener('webglcontextlost', shortcuts, { once: true });
-    bench.append(canvas);
+    if (motion.matches || !lab.open || scene) return;
+    scene = buildBench(buttons);
+    scene.canvas.addEventListener('webglcontextlost', shortcuts, { once: true });
+    bench.append(scene.canvas);
+    tools.hidden = false;
+    preview(-1);
+    status.textContent = 'Choose an object or its label to preview a project.';
   } catch {
     shortcuts();
   }
@@ -29,7 +58,6 @@ if (typeof lab.showModal === 'function') {
   for (const button of document.querySelectorAll('[data-dialog]')) {
     button.hidden = false;
     button.addEventListener('click', () => {
-      if (lab.open) lab.close();
       if (button.dataset.dialog === 'lab') {
         lab.showModal();
         showBench();
@@ -95,7 +123,10 @@ function reply(topic, text = topic.answer) {
   const link = document.createElement('a');
   link.href = topic.url;
   link.textContent = topic.label + ' →';
-  link.addEventListener('click', () => ziggy.close());
+  link.addEventListener('click', () => {
+    ziggy.close();
+    if (lab.open) lab.close();
+  });
   answer.replaceChildren(text, link);
   answer.scrollIntoView({ block: 'nearest' });
 }

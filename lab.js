@@ -160,7 +160,8 @@ export function buildBench(shortcuts) {
   const angle = gl.getUniformLocation(program, 'angle');
   const selected = gl.getUniformLocation(program, 'selected');
   const picking = gl.getUniformLocation(program, 'picking');
-  function draw(x = 0, y = 0, active = 0, pick = false) {
+  let current = 0;
+  function draw(x = 0, y = 0, active = current, pick = false) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(angle, x * .22, .39 + y * .14);
     gl.uniform1f(selected, active);
@@ -178,7 +179,7 @@ export function buildBench(shortcuts) {
     gl.readPixels(Math.floor(x*canvas.width), canvas.height-1-Math.floor(y*canvas.height),
       1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
     const tool = Math.round(pixel[0] / 64);
-    draw(x-.5, y-.5, tool);
+    draw(x-.5, y-.5, tool || current);
     canvas.style.cursor = tool ? 'pointer' : 'default';
     shortcuts.forEach((button, index) => button.classList.toggle('active', tool === index+1));
     return shortcuts[tool-1];
@@ -190,5 +191,11 @@ export function buildBench(shortcuts) {
     draw();
   };
   draw();
-  return canvas;
+  return {
+    canvas,
+    highlight(index) {
+      current = index + 1;
+      draw();
+    }
+  };
 }

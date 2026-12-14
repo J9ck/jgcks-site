@@ -26,7 +26,6 @@
         <a class="btn primary" href="https://asl.jgcks.com/">Try Live Demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
         <p class="note">The demo opens on a separate site that uses your camera.</p>
       </div>
-      <div class="art"><img src="/assets/hand.webp" width="440" height="440" alt=""></div>
     </div>
     <section>
       <h2>From a camera frame to text</h2>
@@ -63,7 +62,7 @@
       <h2>Three ways to sign</h2>
       <dl>
         <div><dt>Letters</dt><dd>Try one letter at a time. The recognizer looks at the shape of your hand and tracks motion for J and Z.</dd></div>
-        <div><dt>Spell</dt><dd>Fingerspell a sequence. Individual letter predictions build up a line of text, so you can spell a name or a word outside the word vocabulary.</dd></div>
+        <div><dt>Spell</dt><dd>Fingerspell a name or word, then pause. A sequence model uses CTC (connectionist temporal classification) to decode the whole movement into text, so you don’t have to stop at every letter.</dd></div>
         <div><dt>Words</dt><dd>Sign a supported word as a whole. A PyTorch Conformer model uses movement across frames, including hand, pose, and face landmarks, to predict a word.</dd></div>
       </dl>
     </section>
