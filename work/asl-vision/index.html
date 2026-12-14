@@ -22,14 +22,19 @@
       <div>
         <div class="eyebrow">01 / Computer vision</div>
         <h1>ASL Vision</h1>
-        <p>A browser prototype that recognizes a limited set of American Sign Language letters and words using a camera.</p>
+        <p>My first A–Z classifier looked good on the dataset. Then I turned on my webcam. Under real lighting, it struggled to recognize the same letters.</p>
         <a class="btn primary" href="https://asl.jgcks.com/">Try Live Demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
         <p class="note">The demo opens on a separate site that uses your camera.</p>
       </div>
     </div>
     <section>
-      <h2>From a camera frame to text</h2>
-      <p>I use MediaPipe to map visible features to points called landmarks. The recognition model works with their positions and how they change over time. That distinction matters for letters like J and Z, where the path of the hand is part of the sign.</p>
+      <h2>Why I picked ASL</h2>
+      <p>I’m into learning languages. I’ve kept my Duolingo streak going, and I wanted to see what I could build with computer vision. Could I get a webcam to recognize the letter I was signing?</p>
+    </section>
+    <section>
+      <h2>What I changed</h2>
+      <p>Changing the lighting changes the pixels, even when I hold the same sign. So I switched to measuring the shape of my hand. I use MediaPipe to find 21 points, called landmarks, in each frame. I measure their positions relative to my wrist and use the distance to my middle knuckle to set the scale.</p>
+      <p>That gives the letter model a set of coordinates instead of a whole photo. Take U and V. Both have two fingers up, but the gap between the fingertips helps tell them apart. I can measure that gap directly.</p>
       <figure class="panel">
         <figcaption class="kicker">Pipeline diagram · illustrated example</figcaption>
         <ol class="pipeline">
@@ -59,16 +64,20 @@
       </figure>
     </section>
     <section>
-      <h2>Three ways to sign</h2>
+      <h2>A still frame misses J and Z</h2>
+      <p>Freeze the start of a J and it looks like an I. The difference is the hook you trace with your pinky. I keep a short trail of fingertip positions across frames so I can look for that hook. For Z, I follow the index finger as it moves across, diagonally back, and across again.</p>
+    </section>
+    <section>
+      <h2>Three ways to try it</h2>
       <dl>
-        <div><dt>Letters</dt><dd>Try one letter at a time. The recognizer looks at the shape of your hand and tracks motion for J and Z.</dd></div>
-        <div><dt>Spell</dt><dd>Fingerspell a name or word, then pause. A sequence model uses CTC (connectionist temporal classification) to decode the whole movement into text, so you don’t have to stop at every letter.</dd></div>
+        <div><dt>Letters</dt><dd>Hold a letter steady until it registers. For J and Z, trace the motion.</dd></div>
+        <div><dt>Spell</dt><dd>Fingerspell a name or word, then pause. The model decodes the sequence into text in one go, so you don’t have to stop at every letter.</dd></div>
         <div><dt>Words</dt><dd>Sign a supported word as a whole. A PyTorch Conformer model uses movement across frames, including hand, pose, and face landmarks, to predict a word.</dd></div>
       </dl>
     </section>
     <section>
       <h2>Where it can get things wrong</h2>
-      <p>A hand moving out of frame can break a motion trace. A sign outside the vocabulary can look like a familiar one to the model. This limited-vocabulary prototype is for experimentation. It can’t interpret a conversation or replace a qualified ASL interpreter.</p>
+      <p>The hand tracker still needs a clear view. If your pinky leaves the frame halfway through a J, I lose the hook. And if you sign a word the model hasn’t learned, it can guess a familiar one instead. ASL Vision is a limited-vocabulary prototype. It can’t replace a qualified ASL interpreter.</p>
     </section>
 
     <div class="next">

@@ -23,14 +23,16 @@
       <div>
         <div class="eyebrow">02 / iOS · Document processing</div>
         <h1>J &amp; S Auditing</h1>
-        <p>Steven Yoc and I built an iOS app that turns photos of receipts into structured data you can open in a spreadsheet.</p>
+        <p>Steven Yoc and I started J &amp; S Auditing as a class project. We wanted to help small business owners get a pile of receipts into a spreadsheet without typing in every purchase. We ended up shipping it as an iPhone app.</p>
         <a class="btn primary" href="https://apps.apple.com/us/app/j-s-auditing/id6837369265">View on the App Store<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
 
       </div>
     </div>
     <section>
-      <h2>From a receipt to a spreadsheet</h2>
-      <p>Copying every amount by hand makes it easy to confuse the subtotal with the total. We used AWS Textract to identify labeled fields in the image, then mapped the values to consistent CSV columns.</p>
+      <h2>Getting from a photo to a row</h2>
+      <p>A photo saves you the paper, but you still have to find the numbers. A receipt might list a subtotal, a tax amount, and a total just a few lines apart. We needed to know which was which.</p>
+      <p>We used AWS Textract to pull out the vendor, date, amounts, and line items. The app can take a scan, a picture from your library, or a file. We chose CSV for the output so you can open the records in the spreadsheet you already use.</p>
+      <h2>Try a sample receipt</h2>
       <div class="panel walkthrough">
         <p class="kicker">Illustration · synthetic data · no live OCR</p>
         <div id="steps" hidden>
@@ -77,8 +79,8 @@ DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
       </div>
     </section>
     <section>
-      <h2>What to check before using the data</h2>
-      <p>A creased receipt or a faint decimal point can change an amount. The export gives you a structured starting point. Compare important totals against the original before relying on them for an audit.</p>
+      <h2>What I’d double-check</h2>
+      <p>I’d still check the total against the receipt. A faint decimal point is easy for OCR to miss. In the example above, the $10.00 subtotal plus $0.70 in tax should match the $10.70 total in the CSV.</p>
     </section>
 
     <div class="next">

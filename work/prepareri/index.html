@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PrepareRI — Jack Doyle</title>
-  <meta name="description" content="I built a Python bot that scores career challenges and posts leaderboards in Slack. The same source data supported reporting in Power BI.">
+  <meta name="description" content="How I automated PrepareRI challenge scoring in Slack and later worked on the Salesforce to Microsoft Dataverse migration.">
   <link rel="icon" href="/assets/mark.svg">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/case.css">
@@ -22,14 +22,15 @@
       <div>
         <div class="eyebrow">03 / Data automation</div>
         <h1>PrepareRI</h1>
-        <p>I built a Python bot that scores career challenges and posts leaderboards in Slack. The same source data supported reporting in Power BI.</p>
+        <p>I got my start at PrepareRI distributing technology, running challenges, and helping high schoolers get internships. We kept track of student points by hand. If you wanted to know who was ahead, there was no live leaderboard to check.</p>
         <a class="btn primary" href="https://www.linkedin.com/in/j9ck">My experience on LinkedIn<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
 
       </div>
     </div>
     <section>
-      <h2>One source, two audiences</h2>
-      <p>At Skills for Rhode Island’s Future, I built tools for the PrepareRI team. Students needed to see challenge standings in Slack. Program staff needed a broader view of participation.</p>
+      <h2>Putting the standings in Slack</h2>
+      <p>The challenge data was already in an Excel workbook on SharePoint. I wrote a Python bot to read that workbook, apply the scoring rules, and post the standings in Slack.</p>
+      <p>Students could see where they stood as the leaderboard updated. Staff didn’t have to add up the points and put the rankings together by hand. I also used the same data for Power BI reporting so the team could look at participation across challenges.</p>
       <figure class="panel">
         <figcaption class="kicker">Data flow · no student records shown</figcaption>
         <div class="flow">
@@ -42,12 +43,9 @@
       </figure>
     </section>
     <section>
-      <h2>What I built</h2>
-      <dl>
-        <div><dt>Read the workbook</dt><dd>I connected my Python bot to challenge data kept in an Excel workbook on SharePoint. The team could keep using the workbook as its source of records.</dd></div>
-        <div><dt>Score and publish</dt><dd>The bot applied the challenge scoring rules, ranked the results, and posted a leaderboard in Slack. That put the standings where participants were already communicating.</dd></div>
-        <div><dt>Report to staff</dt><dd>I supported Power BI reporting with the underlying challenge data. Staff could review participation across the program without piecing together individual Slack posts.</dd></div>
-      </dl>
+      <h2>Moving intake from Salesforce to Dataverse</h2>
+      <p>Later, Skills for Rhode Island’s Future hired me as a Data &amp; Systems Developer. I joined a separate project to move PrepareRI from Salesforce to Microsoft Dataverse.</p>
+      <p>I worked on intake workflows with Jotform and FormAssembly. My part was getting the information students submitted on those forms into Dataverse so staff could work with their applications.</p>
     </section>
 
     <div class="next">
