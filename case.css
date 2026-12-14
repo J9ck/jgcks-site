@@ -5,6 +5,15 @@
 .case p {font-size: 1.075rem; line-height: 1.7; max-width: 74ch; text-wrap: pretty}
 .case-hero p {max-width: 64ch; font-size: 1.15rem}
 .case-hero .btn {display: inline-flex; margin-top: 22px}
+.audit-intro,.audit-demo {display: grid; grid-template-columns: minmax(0,1fr) 33%; align-items: center; gap: 7%}
+.audit-intro h1 {font-size: clamp(2.3rem, 5.2vw, 4.45rem)}
+.app-screen {display: block; width: 100%; height: auto; border: 1px solid #36323e; background: black; border-radius: 20px}
+#app-demo {position: relative; width: min(100%, 280px, 41svh); margin-inline: auto; scroll-margin-top: 1rem}
+#play-demo {position: absolute; inset: 0; display: grid; place-items: center; background: #0004; border-radius: 20px}
+#play-demo .btn {padding-inline: 14px}
+.watch-demo {display: inline-block; padding: 12px; margin-left: 6px; color: var(--accent); font-weight: 560}
+.watch-demo:hover {text-decoration: underline}
+.audit-demo p + p {margin-top: 1em}
 .case .note {font-size: .85rem; margin-top: 10px}
 .case section {margin: 44px 0}
 .case section > p + p {margin-top: 1em}
@@ -55,6 +64,11 @@ button:disabled {opacity: .5; cursor: default}
   .case {padding: 32px 0}
   .case-hero {display: block; padding-bottom: 28px}
   .case h1 {font-size: clamp(2.3rem,10vw,3.2rem)}
+  .audit-demo {display: block}
+  .audit-intro .app-screen {width: min(100%,330px); margin: 24px auto 0}
+  .audit-intro .btn {padding: 0 12px; font-size: .875rem; gap: 5px}
+  #app-demo {width: min(100%, 330px, 41svh); margin-top: 24px}
+  .watch-demo {padding-inline: 0; margin-left: 8px; font-size: .875rem}
   .case p {font-size: 1rem}
   .case section {margin: 30px 0}
   .panel {padding: 18px 15px}

@@ -117,9 +117,9 @@ const profile = [
     label: 'Explore PrepareRI', url: '/work/prepareri/'
   },
   {
-    match: /résumé|resume|\bcv\b|experience/i,
+    match: /resume|\bcv\b|experience/i,
     answer: 'Jack builds iOS apps and computer vision prototypes. He also develops data tools at Skills for Rhode Island’s Future.',
-    label: 'View résumé (PDF)', url: '/resume'
+    label: 'View Resume (PDF)', url: '/resume'
   },
   {
     match: /contact|hire|email|hiring|meet|reach/i,
@@ -133,7 +133,7 @@ const profile = [
   }
 ];
 const general = {
-  answer: 'I can walk you through Jack’s work in computer vision, iOS development, or data automation. Try a question above, or ask about his résumé or contact details.',
+  answer: 'I can walk you through Jack’s work in computer vision, iOS development, or data automation. Try a question above, or ask about his resume or contact details.',
   label: 'See selected work', url: '/#work'
 };
 const answer = document.querySelector('#answer');
@@ -188,7 +188,8 @@ document.querySelector('#ask').addEventListener('submit', async event => {
   const question = input.value.trim();
   if (!question) return;
   input.value = '';
-  const topic = profile.find(item => item.match.test(question)) || general;
+  const plain = question.normalize('NFD').replace(/\p{M}/gu, '');
+  const topic = profile.find(item => item.match.test(plain)) || general;
   const id = ++latest;
   reply(topic);
   if (!model || busy) return;

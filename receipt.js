@@ -31,3 +31,19 @@ download.hidden = false;
 show(0);
 steps.hidden = false;
 document.querySelector('.controls').hidden = false;
+
+// Make the whole poster a play target, then hand playback to the native controls.
+const video = document.querySelector('#receipt-video');
+const play = document.querySelector('#play-demo');
+video.controls = false;
+play.hidden = false;
+play.addEventListener('click', () => {
+  play.hidden = true;
+  video.controls = true;
+  video.focus({preventScroll: true});
+  video.play().catch(() => {
+    const fallback = document.querySelector('#demo-fallback');
+    fallback.hidden = false;
+    if (document.activeElement === video) fallback.focus();
+  });
+});
