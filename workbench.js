@@ -1,14 +1,18 @@
 // Desk coordinates are in world units, Y up. Each tool has its own origin
 // and viewing angle, shared by its geometry, picking ID and inspection camera.
 export function workbench(stacked) {
-  const stations = [1.85, 2.05, 1.52, 1.83].map((center, i) => {
-    const rear = stacked && i < 2;
+  // Keep the original four projects together on the upper shelf. A phone
+  // gets two columns so every object is still large enough to tap.
+  const columns = stacked ? 2 : 4;
+  const centers = [1.85, 2.05, 1.52, 1.83, 2, 1.67, 1.55, 1.62];
+  const rows = centers.length / columns;
+  const rise = 2.15, spacing = 5.45;
+  const stations = centers.map((center, i) => {
+    const row = Math.floor(i / columns);
+    const col = i % columns - (columns - 1)/2;
     return {
-      x: (stacked ? i%2 - .5 : i - 1.5) * 4.94,
-      y: rear ? 1.75 : 0,
-      z: stacked ? (rear ? -2.82 : 2.65) : 0,
-      angle: stacked ? (i%2 ? -.115 : .115) : [.22, .065, -.065, -.22][i],
-      center
+      x: col * 4.94, y: (rows-1-row)*rise, z: (row-(rows-1)/2)*spacing,
+      angle: -col * (stacked ? .23 : .135), center
     };
   });
   const vertices = [];
@@ -72,9 +76,9 @@ export function workbench(stacked) {
   const orange = 0xff8950, violet = 0xbe9bff, gold = 0xffb352;
   const wood = 0x74412c;
   const width = stacked ? 10.9 : 21;
-  const depth = stacked ? 11.9 : 6.7;
+  const depth = spacing * rows + 1;
   const back = -depth/2;
-  const height = stacked ? 8.25 : 6.5;
+  const height = (rows - 1)*rise + 6;
   const edge = width/2;
   // Walnut slab, steel frame, perforated backsplash and a warm task light.
   box(0,-4.55,0,100,.1,100,0x191923,5);
@@ -92,16 +96,20 @@ export function workbench(stacked) {
   box(0,height-.16,back+.42,width-1.55,.095,.28,0xffdfa9);
   box(0,height-.24,back+.43,width-1.55,.05,.24,0xa76a43);
   box(0,-1.2,back+.54,width-1,.42,.3,trim);
-  if (stacked) {
-    box(0,.89,-2.85,width-.18,1.72,5.5,wood,1);
-    box(0,1.52,-.08,width-.32,.12,.08,trim);
+  for (let row=1; row<rows; row++) {
+    const front = (rows/2-row)*spacing;
+    box(0,(row-.5)*rise,(back+front)/2,width-.18,rise,front-back,wood,1);
+    box(0,row*rise-.22,front,width-.32,.12,.08,trim);
   }
+
+  const rose = 0xff91ab, lime = 0xa9dd80, sky = 0x79c9ff, ice = 0xb0c2f9;
+  const accents = [mint,violet,gold,orange,rose,lime,sky,ice];
 
   // Each cutting mat doubles as a larger tap target.
   for (let i=0; i<stations.length; i++) {
     id = i+1;
     box(0,.04,0,4.30,.08,4.85,0x252832,2);
-    box(0,.092,2.25,1.35,.024,.058,[mint,violet,gold,orange][i]);
+    box(0,.092,2.25,1.35,.024,.058,accents[i]);
   }
 
   // ASL Vision · camera with knurled focus ring, shutter and coated glass.
@@ -204,5 +212,94 @@ export function workbench(stacked) {
   for (let i=0; i<9; i++) box(-1.44+i*.105,.77,.34,.05,.147,.035,0x6d332d);
   housing(0,.189,1.48,3.76,.20,1.41,.09,trim);
   keyboard(.3,1.48,0xffce9d,0xe57846);
+
+  // Romindr · phone on a charging stand, with a heart on the lock screen.
+  id = 5;
+  housing(0,.22,0,3.25,.26,1.95,.12,trim);
+  box(0,.9,-.48,1.02,1.3,.5,steel);
+  housing(0,2.13,0,2.14,3.89,.32,.32,rose);
+  housing(0,2.13,.18,2.06,3.83,.09,.29,ink);
+  housing(0,2.13,.23,1.91,3.68,.06,.235,0x52243d);
+  housing(0,3.78,.275,.69,.16,.035,.08,ink);
+  disc(.2,3.78,.304,.043,.023,0x394760);
+  for (const side of [-1,1]) {
+    disc(.287*side,2.56,.29,.325,.025,rose);
+    box(side*1.086,2.95,.015,.036,.48,.075,rose);
+  }
+  const heart = (x,y) => point(x,y,.29);
+  face(heart(-.528,2.342),heart(0,1.79),heart(.528,2.342),heart(0,2.58),rose);
+  housing(0,1.34,.28,1.16,.096,.03,.046,0xffd1d9);
+  housing(0,1.11,.28,.75,.067,.03,.032,rose);
+  housing(0,.47,.28,.66,.055,.03,.025,0xffffff);
+
+  // Cashin’ · desk calculator with a segmented display.
+  id = 6;
+  housing(0,.22,0,3.07,.25,1.77,.12,ink);
+  housing(0,1.86,0,2.9,3.34,.96,.24,0x4b7454);
+  housing(0,2.79,.5,2.53,.92,.1,.12,ink);
+  box(0,2.79,.57,2.28,.68,.03,0x213524,4);
+  function digit(x,y,z,number,color) {
+    const lit = ['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'][number];
+    for (const [segment,dx,dy] of [['a',0,2],['b',1,1],['c',1,-1],['d',0,-2],['e',-1,-1],['f',-1,1],['g',0,0]]) {
+      if (lit.includes(segment)) box(x+dx*.12,y+dy*.12,z,dx ? .046 : .214,dx ? .21 : .042,.023,color);
+    }
+  }
+  [1,2,5,0].forEach((n,i) => digit(-.65+i*.47,2.79,.61,n,lime));
+  disc(.04,2.56,.62,.034,.023,lime);
+  for (let row=0; row<4; row++) {
+    for (let col=0; col<4; col++) {
+      const x = (col-1.5)*.64, y = 2-row*.45;
+      housing(x,y,.55,.536,.35,.2,.08,col === 3 ? lime : row ? ink : 0x9caea6);
+      const color = col===3 || !row ? ink : steel;
+      box(x,y,.658,.15,.035,.02,color);
+      if (col===3 && row===1) box(x,y,.658,.035,.16,.02,color);
+      if (col===3 && row===3) box(x,y-.08,.658,.15,.035,.02,color);
+    }
+  }
+
+  // WXIN · tabletop radio tuned to 90.7 FM.
+  id = 7;
+  for (const side of [-1,1]) {
+    box(side*1.34,.19,0,.48,.22,1.27,ink);
+    housing(side*1.46,2.88,-.16,.18,1.15,.32,.07,steel);
+  }
+  housing(0,3.41,-.16,3.1,.23,.42,.1,trim);
+  housing(0,1.55,0,4,2.55,1.47,.25,0x39799c);
+  housing(0,1.57,.74,3.81,2.32,.09,.19,0x18334b);
+  const speaker = (r,z,color) => disc(-.77,1.57,z,r,.076,color);
+  speaker(1.01,.857,sky);
+  speaker(.955,.89,ink);
+  speaker(.8,.91,trim);
+  speaker(.62,.953,0x21202d);
+  speaker(.39,.976,ink);
+  speaker(.275,1.003,steel);
+  housing(1.03,2.06,.815,1.42,.81,.084,.07,ink);
+  [9,0,7].forEach((n,i)=>digit(.59+i*.42,2.06,.87,n,sky));
+  disc(1.22,1.83,.88,.032,.02,sky);
+  for (let i=0; i<2; i++) {
+    const x=.68+i*.72;
+    disc(x,1.12,.925,.298,.15,steel);
+    disc(x,1.12,.972,.238,.07,trim);
+    box(x,1.27,.976,.04,.135,.024,sky);
+  }
+
+  // Home lab · rack with removable drive bays and a network switch.
+  id = 8;
+  housing(0,1.65,0,3.59,3.05,2.55,.14,0x414555);
+  housing(0,1.64,1.26,3.35,2.89,.13,.105,ink);
+  for (let i=0; i<4; i++) {
+    const y=.65+i*.55;
+    housing(0,y,1.36,3.1,.465,.13,.055,0x626d86);
+    for (let j=0; j<14; j++) box(-1.28+j*.125,y,1.43,.05,.26,.04,ink);
+    box(.97,y,1.43,.78,.24,.05,trim);
+    disc(.8,y,1.47,.056,.025,i===2 ? gold : mint);
+    disc(1.12,y,1.47,.056,.025,ice);
+  }
+  for (let j=0; j<8; j++) {
+    box(-1.31+j*.297,2.76,1.36,.23,.19,.08,steel);
+    box(-1.31+j*.297,2.76,1.41,.19,.12,.04,ink);
+  }
+  disc(1.24,2.76,1.405,.151,.086,ice);
+  disc(1.24,2.76,1.435,.093,.054,trim);
   return { vertices: new Float32Array(vertices), stations };
 }

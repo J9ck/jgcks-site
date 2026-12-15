@@ -33,7 +33,7 @@
       <div>
         <h2>Getting from a photo to a row</h2>
         <p>A photo saves you the paper, but you still have to find the numbers. A receipt might list a subtotal, a tax amount, and a total just a few lines apart. We needed to know which was which.</p>
-        <p>We used AWS Textract to pull out the vendor, date, amounts, and line items. The app can take a scan, a picture from your library, or a file. We chose CSV for the output so you can open the records in the spreadsheet you already use.</p>
+        <p>We built the app in SwiftUI. VisionKit handles the scan, and AWS Textract pulls out the vendor, date, amounts, and line items. The app can take a scan, a picture from your library, or a file. We chose CSV for the output so you can open the records in the spreadsheet you already use.</p>
         <p class="note" id="demo-note">In the demo, I scan a receipt, check the line items Textract picked up, and compare spending by date and vendor. Then I export the receipts to a CSV file.</p>
       </div>
       <div id="app-demo">

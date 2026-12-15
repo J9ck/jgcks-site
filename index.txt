@@ -362,7 +362,7 @@
 
                 <div class="btn-grid">
                     <a href="resume.pdf" target="_blank" class="btn">RESUME</a>
-                    <a href="mailto:Jack@Jgcks.com" class="btn">EMAIL</a>
+                    <a href="mailto:jack@jgcks.com" class="btn">EMAIL</a>
                     <a href="https://www.linkedin.com/in/J9ck" target="_blank" class="btn btn-secondary">LINKEDIN</a>
                     <a href="https://www.github.com/J9ck" target="_blank" class="btn btn-secondary">GITHUB</a>
                 </div>

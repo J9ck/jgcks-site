@@ -77,6 +77,8 @@ async function showBench() {
 }
 
 lab.addEventListener('close', shortcuts);
+// Leave the modal before following an on-page link, including in the plain list.
+lab.querySelector('a[href="#home-lab"]').addEventListener('click', () => lab.close());
 
 if (typeof lab.showModal === 'function') {
   for (const button of document.querySelectorAll('[data-dialog]')) {
@@ -100,21 +102,67 @@ if (typeof lab.showModal === 'function') {
 const profile = [
   {
     question: 'How did you build ASL Vision?',
-    match: /\basl\b|vision|landmark|mediapipe|pytorch|sign language|camera|fingerspell/i,
-    answer: 'Jack uses MediaPipe to track landmarks in camera frames. ASL Vision recognizes individual letters, builds up spelled text, and uses a PyTorch Conformer for a limited set of words. It can’t replace an interpreter.',
+    match: /\basl\b|vision\b|landmark|mediapipe|pytorch|sign language|camera|fingerspell/i,
+    answer: 'Jack uses MediaPipe to track landmarks in camera frames. ASL Vision recognizes individual letters, builds up spelled text, and uses a PyTorch Conformer for a vocabulary of 250 signs. It can’t replace an interpreter.',
     label: 'See the ASL Vision pipeline', url: '/work/asl-vision/'
   },
   {
     question: 'How does J & S Auditing work?',
-    match: /audit|receipt|textract|\bios\b|\bcsv\b|steven|j\s*(&|and)\s*s/i,
+    match: /audit|receipt|textract|visionkit|\bcsv\b|steven|j\s*(&|and)\s*s/i,
     answer: 'Jack and Steven Yoc built J & S Auditing for iOS. AWS Textract identifies fields like the merchant, tax, and total on a receipt. The app exports them as a CSV for spreadsheet use.',
     label: 'Walk through a sample receipt', url: '/work/js-auditing/'
   },
   {
     question: 'What did you automate at PrepareRI?',
-    match: /prepare|slack|python|sharepoint|power bi|challenge|leaderboard|excel|bot/i,
-    answer: 'At Skills for Rhode Island’s Future, Jack built a Python bot that scored PrepareRI challenges using Excel data on SharePoint and posted standings in Slack. The same data supported Power BI reporting.',
+    match: /prepare|slack|python|sharepoint|power bi|challenge|leaderboard|excel|\bbot\b|dataverse|salesforce|jotform|formassembly|power apps/i,
+    answer: 'At Skills for Rhode Island’s Future, Jack built a Python bot that ranked PrepareRI challenge scores from SharePoint Excel data and posted standings in Slack. The same data fed Power BI reports. He now leads a separate migration from Salesforce to Dataverse.',
     label: 'Explore PrepareRI', url: '/work/prepareri/'
+  },
+  {
+    match: /romindr|anniversar|birthday/i,
+    answer: 'Romindr is Jack’s SwiftUI app for remembering birthdays and anniversaries. It stores the dates on your phone.',
+    label: 'Get Romindr', url: '/romindr'
+  },
+  {
+    match: /cashin|budget|spending/i,
+    answer: 'Cashin’ tracks what you’ve earned and spent today. Jack made the screen change color depending on your balance.',
+    label: 'Get Cashin’', url: '/cashin'
+  },
+  {
+    question: 'What do you do at 90.7 WXIN?',
+    match: /wxin|radio|streaming|90[.]7/i,
+    answer: 'Jack built the site for 90.7 WXIN and connected the live audio stream. He also trains new members in the studio.',
+    label: 'Listen to WXIN', url: 'https://ricradio.org'
+  },
+  {
+    match: /home ?lab|scraps|openclaw|server|virtual machine/i,
+    answer: 'Jack runs a 30 TB home lab for backups and virtual machines. He also runs Scraps, an OpenClaw agent that can switch between language models, on a Mac.',
+    label: 'See the setup', url: '/#home-lab'
+  },
+  {
+    match: /roommate|\bllm\b/i,
+    answer: 'When his roommate transferred, Jack tried fine-tuning a language model to sound like him.',
+    label: 'See the project', url: 'https://github.com/J9ck/LiamBFlynn'
+  },
+  {
+    match: /nfc|rfid|implant|embedded/i,
+    answer: 'Jack experiments with NFC and RFID implants, including triggering shortcuts on an iPhone.',
+    label: 'See his notes', url: 'https://github.com/J9ck/human-embedded-technology'
+  },
+  {
+    match: /teach|mentor|bus[- ]?100/i,
+    answer: 'Jack is a BUS-100 teaching assistant at Rhode Island College. He helps first-year students work on projects with companies like Citizens Bank.',
+    label: 'More about teaching', url: '/#about'
+  },
+  {
+    match: /contract|freelance|web design|anchor|student government/i,
+    answer: 'Jack has done contract web work for WXIN, Anchor TV, The Anchor Newspaper, and Student Community Government at RIC.',
+    label: 'About his campus work', url: '/#about'
+  },
+  {
+    match: /\bios\b|iphone|apps|swift/i,
+    answer: 'Jack shipped three iPhone apps. He built J & S Auditing with Steven Yoc, Romindr for important dates, and Cashin’ for daily spending.',
+    label: 'Browse his apps', url: '/ios'
   },
   {
     match: /resume|\bcv\b|experience/i,
@@ -123,7 +171,7 @@ const profile = [
   },
   {
     match: /contact|hire|email|hiring|meet|reach/i,
-    answer: 'Jack is looking for software engineering roles. Email Jack@Jgcks.com or use the scheduling link in Contact.',
+    answer: 'Jack is looking for software engineering roles. Email jack@jgcks.com or use the scheduling link in Contact.',
     label: 'Contact Jack', url: '/#contact'
   },
   {
@@ -133,7 +181,7 @@ const profile = [
   }
 ];
 const general = {
-  answer: 'I can walk you through Jack’s work in computer vision, iOS development, or data automation. Try a question above, or ask about his resume or contact details.',
+  answer: 'Try asking me about Jack’s iPhone apps, teaching at RIC, the radio station, or what’s running in his home lab.',
   label: 'See selected work', url: '/#work'
 };
 const answer = document.querySelector('#answer');
@@ -151,7 +199,7 @@ function reply(topic, text = topic.answer) {
     ziggy.close();
     if (lab.open) lab.close();
   });
-  answer.replaceChildren(text, link);
+  answer.replaceChildren(text.replace(/jack@jgcks[.]com/gi, 'jack@jgcks.com'), link);
   answer.scrollIntoView({ block: 'nearest' });
 }
 

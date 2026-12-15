@@ -49,7 +49,7 @@ function renderer(canvas) {
     }
     void main() {
       if (picking) {
-        gl_FragColor = vec4(id / 5., 0., 0., 1.);
+        gl_FragColor = vec4(id * 16. / 255., 0., 0., 1.);
         return;
       }
       vec3 rgb = tint;
@@ -106,7 +106,7 @@ function renderer(canvas) {
   function draw(view, index, active, pick = false) {
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(projection, 2.6 * canvas.height / canvas.width, 2.6);
+    gl.uniform2f(projection, view.lens * canvas.height / canvas.width, view.lens);
     gl.uniform3f(target, view.x, view.y, view.z);
     gl.uniform2f(angle, view.yaw, view.pitch);
     gl.uniform1f(distance, view.distance);
@@ -134,7 +134,7 @@ function renderer(canvas) {
       draw(view, -1, -1, true);
       gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
       gl.disable(gl.SCISSOR_TEST);
-      return Math.round(pixel[0] / 51) - 1;
+      return Math.round(pixel[0] / 16) - 1;
     },
     dispose() {
       gl.deleteBuffer(buffer);
@@ -158,17 +158,19 @@ export function buildBench(bench, buttons, preview, fallback) {
   function preset(index) {
     const aspect = canvas.width / canvas.height;
     const offset = Math.min(.76, dock.offsetHeight / bench.clientHeight);
-    const fit = (width, height) => 1.3 * Math.max(width / aspect, height / (1 - offset));
+    // A longer lens keeps the four tiers readable on narrow screens.
+    const lens = index >= 0 ? 2.6 : stacked ? 6 : 3.6;
+    const fit = (width, height) => lens/2 * Math.max(width / aspect, height / (1 - offset));
     const station = stations[index];
     if (station) {
       return {
         x: station.x, y: station.y + station.center, z: station.z, yaw: station.angle,
-        pitch: stacked && index < 2 ? .42 : .28, offset, distance: fit(5.55,5.4) + 1
+        pitch: .32, offset, lens, distance: fit(5.55,5.4) + 1
       };
     }
     return {
-      x: 0, y: stacked ? 2.15 : 1.4, z: 0, yaw: 0, pitch: stacked ? .65 : .38, offset,
-      distance: stacked ? fit(11.3,12.5) + 3 : fit(21.9,8.1) + 2
+      x: 0, y: stacked ? 4.45 : 2.85, z: 0, yaw: 0, pitch: stacked ? .45 : .51, offset, lens,
+      distance: stacked ? fit(10.8,18.1) + 5 : fit(21.8,11.8) + 3
     };
   }
 
@@ -205,8 +207,8 @@ export function buildBench(bench, buttons, preview, fallback) {
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3200000 / (w*h)));
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
-    if (stacked !== (w/h < 1.15)) {
-      stacked = w/h < 1.15;
+    if (stacked !== (w/h < .84)) {
+      stacked = w/h < .84;
       const model = workbench(stacked);
       stations = model.stations;
       gpu.load(model.vertices);
