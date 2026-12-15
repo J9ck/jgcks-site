@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>J &amp; S Auditing — Jack Doyle</title>
+  <title>J &amp; S Auditing | Jack Doyle</title>
   <meta name="description" content="Steven Yoc and I built an iOS app that turns photos of receipts into structured data you can open in a spreadsheet.">
   <link rel="icon" href="/assets/mark.svg">
   <link rel="stylesheet" href="/site.css">
@@ -31,8 +31,8 @@
     </div>
     <section class="audit-demo">
       <div>
-        <h2>Getting from a photo to a row</h2>
-        <p>A photo saves you the paper, but you still have to find the numbers. A receipt might list a subtotal, a tax amount, and a total just a few lines apart. We needed to know which was which.</p>
+        <h2>How the scan works</h2>
+        <p>On a receipt, the subtotal, tax and final total can sit right on top of each other. We needed to get each amount into the right column.</p>
         <p>We built the app in SwiftUI. VisionKit handles the scan, and AWS Textract pulls out the vendor, date, amounts, and line items. The app can take a scan, a picture from your library, or a file. We chose CSV for the output so you can open the records in the spreadsheet you already use.</p>
         <p class="note" id="demo-note">In the demo, I scan a receipt, check the line items Textract picked up, and compare spending by date and vendor. Then I export the receipts to a CSV file.</p>
       </div>
@@ -67,7 +67,7 @@
             <div>Tax <span>$0.70</span></div>
             <strong>Total <span>$10.70</span></strong>
           </div>
-          <div><h3>Photograph a receipt</h3><p>The input is a picture. A person can read the merchant, date, and total at a glance, but those values don’t have spreadsheet columns yet.</p></div>
+          <div><h3>Photograph a receipt</h3><p>This sample has two coffees and a bagel. The total comes to $10.70 with tax.</p></div>
         </div>
         <div id="fields" class="stage">
           <table aria-label="Illustrative Textract fields">
@@ -79,12 +79,12 @@
               <tr><th>TOTAL</th><td>$10.70</td></tr>
             </tbody>
           </table>
-          <div><h3>Identify the fields</h3><p>AWS Textract pairs each value with a field type. In this example, the subtotal and tax are separate from the amount paid.</p></div>
+          <div><h3>Identify the fields</h3><p>Textract labels the $10.00 subtotal, $0.70 tax and $10.70 total separately.</p></div>
         </div>
         <div id="csv" class="stage">
           <pre tabindex="0" aria-label="Example CSV"><code>vendor,date,subtotal,tax,total
 DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
-          <div><h3>Export one row</h3><p>In this sample export, the date uses year-month-day order and amounts are numeric, ready for spreadsheet calculations.</p>
+          <div><h3>Export one row</h3><p>The CSV puts the year first and leaves out dollar signs so you can add up the totals in a spreadsheet.</p>
             <a id="download" hidden download="sample-receipt.csv">Download sample CSV ↓</a>
           </div>
         </div>
@@ -96,7 +96,7 @@ DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
       </div>
     </section>
     <section>
-      <h2>What I’d double-check</h2>
+      <h2>Checking the total</h2>
       <p>I’d still check the total against the receipt. A faint decimal point is easy for OCR to miss. In the example above, the $10.00 subtotal plus $0.70 in tax should match the $10.70 total in the CSV.</p>
     </section>
 

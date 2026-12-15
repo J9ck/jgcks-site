@@ -116,7 +116,7 @@ const profile = [
     question: 'What did you automate at PrepareRI?',
     match: /prepare|slack|python|sharepoint|power bi|challenge|leaderboard|excel|\bbot\b|dataverse|salesforce|jotform|formassembly|power apps/i,
     answer: 'At Skills for Rhode Island’s Future, Jack built a Python bot that ranked PrepareRI challenge scores from SharePoint Excel data and posted standings in Slack. The same data fed Power BI reports. He now leads a separate migration from Salesforce to Dataverse.',
-    label: 'Explore PrepareRI', url: '/work/prepareri/'
+    label: 'Read about PrepareRI', url: '/work/prepareri/'
   },
   {
     match: /romindr|anniversar|birthday/i,
@@ -141,7 +141,7 @@ const profile = [
   },
   {
     match: /roommate|\bllm\b/i,
-    answer: 'When his roommate transferred, Jack tried fine-tuning a language model to sound like him.',
+    answer: 'After his roommate transferred, Jack trained a language model to imitate how he talked.',
     label: 'See the project', url: 'https://github.com/J9ck/LiamBFlynn'
   },
   {
@@ -151,11 +151,41 @@ const profile = [
   },
   {
     match: /teach|mentor|bus[- ]?100/i,
-    answer: 'Jack is a BUS-100 teaching assistant at Rhode Island College. He helps first-year students work on projects with companies like Citizens Bank.',
+    answer: 'Jack is a BUS 100 teaching assistant at Rhode Island College. He helps students in their first year work on projects for companies like Citizens Bank.',
     label: 'More about teaching', url: '/#about'
   },
   {
-    match: /contract|freelance|web design|anchor|student government/i,
+    match: /github (achievements?|badges?)|pull shark|quickdraw|yolo/i,
+    answer: 'Jack’s GitHub achievements include Pull Shark, Quickdraw and YOLO.',
+    label: 'View GitHub achievements', url: 'https://github.com/J9ck?tab=achievements'
+  },
+  {
+    match: /award|honou?r|scholarship|kentucky|colonel|rising star|dean.?s list|achievement/i,
+    answer: 'Jack received the Anchor Award at RIC in 2022, then the Rising Star Award and a scholarship in 2023. He made the Dean’s List in fall 2025 and was commissioned a Kentucky Colonel in June 2026.',
+    label: 'See awards and honors', url: '/#honors'
+  },
+  {
+    match: /publication|profile|motif|snapshot|article|\bpress\b|interview/i,
+    answer: 'You can read the BU Snapshot Profile from 2025 and “The Kids Are Alright” in Motif Magazine from 2023.',
+    label: 'Read the features', url: '/#publications'
+  },
+  {
+    match: /java\b|cache|license|github|source code/i,
+    answer: 'Jack’s GitHub includes a Java desktop app that tracks software license costs and a cache simulator he built with Karina and Mohammed.',
+    label: 'View Jack’s GitHub', url: 'https://github.com/J9ck'
+  },
+  {
+    match: /student government|treasurer|deputy speaker|parliament|leadership/i,
+    answer: 'Jack served as deputy speaker in Student Community Government, organized town halls and reviewed student surveys. He’s also the treasurer at Anchor TV.',
+    label: 'Read about campus roles', url: '/#experience'
+  },
+  {
+    match: /saa[- ]?c03|aws exam|certifi/i,
+    answer: 'Jack prepared for the AWS Solutions Architect Associate exam in 2026. His resume doesn’t list an AWS certification.',
+    label: 'AWS exam prep', url: '/#aws'
+  },
+  {
+    match: /contract|freelance|web design|anchor/i,
     answer: 'Jack has done contract web work for WXIN, Anchor TV, The Anchor Newspaper, and Student Community Government at RIC.',
     label: 'About his campus work', url: '/#about'
   },
@@ -176,12 +206,12 @@ const profile = [
   },
   {
     match: /college|education|stud(y|ies)|degree|about jack|who is/i,
-    answer: 'Jack studies computer science and artificial intelligence at Rhode Island College, with a minor in cybersecurity.',
+    answer: 'Jack is double majoring in computer science and AI at Rhode Island College, with a minor in cybersecurity. He expects to graduate in May 2027.',
     label: 'About Jack', url: '/#about'
   }
 ];
 const general = {
-  answer: 'Try asking me about Jack’s iPhone apps, teaching at RIC, the radio station, or what’s running in his home lab.',
+  answer: 'You can ask about Jack’s apps, awards, teaching at RIC or his work at the radio station.',
   label: 'See selected work', url: '/#work'
 };
 const answer = document.querySelector('#answer');
@@ -245,7 +275,7 @@ document.querySelector('#ask').addEventListener('submit', async event => {
   try {
     const result = await model.chat.completions.create({
       messages: [
-        { role: 'system', content: 'You are Ziggy, Jack Doyle’s portfolio guide. Answer only from these notes in at most three sentences. If unknown say so. Do not invent results, dates, links or credentials.\n' + profile.map(item => item.answer).join('\n') },
+        { role: 'system', content: 'You are Ziggy, Jack Doyle’s portfolio guide. Answer only from these notes in at most three sentences. If unknown say so. Use plain language. Do not invent results, dates, links or credentials. Exam preparation is not certification. Do not claim Jack wrote the press features.\n' + profile.map(item => item.answer).join('\n') },
         { role: 'user', content: question }
       ],
       max_tokens: 120,

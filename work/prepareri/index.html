@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PrepareRI — Jack Doyle</title>
+  <title>PrepareRI | Jack Doyle</title>
   <meta name="description" content="How I automated PrepareRI challenge scoring in Slack and later worked on the Salesforce to Microsoft Dataverse migration.">
   <link rel="icon" href="/assets/mark.svg">
   <link rel="stylesheet" href="/site.css">
@@ -22,7 +22,7 @@
       <div>
         <div class="eyebrow">03 / Data automation</div>
         <h1>PrepareRI</h1>
-        <p>As a PrepareRI AmeriCorps Fellow, I handed out technology, ran challenges, and helped high schoolers get internships. We kept track of student points by hand. If you wanted to know who was ahead, there was no live leaderboard to check.</p>
+        <p>As a PrepareRI AmeriCorps Fellow, I handed out equipment, ran challenges and helped high school students get internships. We counted points by hand. To find out who was ahead, someone on staff had to add them up.</p>
         <a class="btn primary" href="https://www.linkedin.com/in/j9ck">My experience on LinkedIn<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
 
       </div>
@@ -30,7 +30,7 @@
     <section>
       <h2>Putting the standings in Slack</h2>
       <p>The challenge data was already in an Excel workbook on SharePoint. I wrote a Python bot to read that workbook, apply the scoring rules, and post the standings in Slack.</p>
-      <p>Students could see where they stood as the leaderboard updated. Staff didn’t have to add up the points and put the rankings together by hand. I also used the same data for Power BI reporting so the team could look at participation across challenges.</p>
+      <p>Students could check the standings in Slack without waiting for us to tally scores. I used the same workbook for Power BI reports so staff could see which challenges students took part in.</p>
       <figure class="panel">
         <figcaption class="kicker">Data flow · no student records shown</figcaption>
         <div class="flow">
@@ -44,8 +44,8 @@
     </section>
     <section>
       <h2>Moving intake from Salesforce to Dataverse</h2>
-      <p>Later, Skills for Rhode Island’s Future hired me as a Data &amp; Systems Developer. I now lead a separate project to move PrepareRI from Salesforce to Microsoft Dataverse.</p>
-      <p>When a student applies through Jotform or FormAssembly, the staff reviewing the application need a record they can work with. I use Power Automate to get those submissions into Dataverse and build the workflows staff use in Power Apps. I also manage who can access the records and keep development separate from production.</p>
+      <p>Later, Skills for Rhode Island’s Future hired me as a Data &amp; Systems Developer. I now lead the move from Salesforce to Microsoft Dataverse for PrepareRI. The program handles more than 1,200 applications.</p>
+      <p>When a student applies through Jotform or FormAssembly, I use Power Automate to bring the application into Dataverse. I build the screens staff use in Power Apps to review those submissions. I also manage who can see each record and keep development separate from production.</p>
     </section>
 
     <div class="next">
