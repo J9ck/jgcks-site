@@ -76,6 +76,8 @@ h1 {font-size: clamp(4rem, 6.95vw, 6rem); font-weight: 720; letter-spacing: -.07
 h1 span {display: inline-block; margin-left: .055em; overflow: hidden; width: .44em; height: .09em; color: transparent; background: var(--orange)}
 .intro p {max-width: 23em; font-size: clamp(1.16rem, 1.55vw, 1.35rem); letter-spacing: -.022em; color: #c9cad2; text-wrap: pretty}
 .intro .motto {font-weight: 690; letter-spacing: .025em; font-size: clamp(1.05rem, 1.42vw, 1.25rem); color: var(--orange); line-height: 1.25; margin: 0 0 9px; text-wrap: balance}
+.intro p a {color: inherit; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: .18em}
+.intro p a:hover {color: var(--orange)}
 .actions {gap: 12px; margin-top: 26px; flex-wrap: wrap}
 .actions .btn {min-height: 48px}
 .ziggy-button:hover {color: var(--orange)}
@@ -128,8 +130,9 @@ h1 span {display: inline-block; margin-left: .055em; overflow: hidden; width: .4
 .bio {display: grid; grid-template-columns: 31% 1fr; gap: 7%; align-items: start}
 .bio h3 {font-size: clamp(1.45rem, 2.15vw, 2rem); font-weight: 620; letter-spacing: -.045em; line-height: 1.16; color: var(--orange); margin: 0; text-wrap: balance}
 .bio p,#contact p {font-size: 1.08rem; line-height: 1.65; margin-bottom: 1em}
+.bio .place {font-size: .98rem; margin-top: .6em}
 .bio a,.notes a,.experience a,#answer a {color: var(--orange); text-decoration: underline; text-underline-offset: 4px}
-/* Campus roles and primary sources */
+/* Experience and recognition */
 .experience {margin-top: 32px; border-top: 1px solid var(--line)}
 .experience details {border-bottom: 1px solid var(--line)}
 .experience summary {
@@ -182,6 +185,7 @@ footer.wrap {border-top: 1px solid var(--line); gap: 25px; padding: 24px 0 80px;
   .actions .btn {font-size: .87rem; padding: 0 10px; gap: 6px}
   .actions .small {display: none}
   .eyebrow {font-size: .74rem}
+  .eyebrow span {display: none}
   nav {gap: 15px; font-size: .9rem}
   .top {gap: 18px}
   .projects {grid-template-columns: repeat(3,1fr)}
@@ -196,7 +200,7 @@ footer.wrap {border-top: 1px solid var(--line); gap: 25px; padding: 24px 0 80px;
   nav {display: none}
   .hero {display: block; position: relative; padding: 26px 0 18px}
   .eyebrow {font-size: .72rem; letter-spacing: .055em; gap: 9px}
-  .eyebrow:before,.eyebrow span {display: none}
+  .eyebrow:before {display: none}
   h1 {font-size: min(10.4vw, 4.5rem); margin: 7px 0 10px}
   .intro p {font-size: 1.05rem; line-height: 1.48; max-width: 62%; text-wrap: pretty}
   .intro .motto {font-size: clamp(.9rem, 3.95vw, 1rem); margin-bottom: 7px}
@@ -225,7 +229,7 @@ footer.wrap {border-top: 1px solid var(--line); gap: 25px; padding: 24px 0 80px;
   .awards li,.experience summary {font-size: .95rem}
   #publications a {padding: 16px 0}
   .bio {display: block}
-  .bio h3 {margin: 0 0 20px}
+  .bio h3 {margin: 0}
   .bio p,#contact p {font-size: 1rem}
 }
 @media (max-width: 570px) {
@@ -247,6 +251,19 @@ footer.wrap {border-top: 1px solid var(--line); gap: 25px; padding: 24px 0 80px;
   .section-title h2 {font-size: 1.2rem}
   .actions .btn {font-size: .79rem; gap: 4px}
   .card {padding: 14px}
+}
+
+@media (max-width: 1279px) {
+  .intro .email {flex: none; width: 46px; padding: 0}
+  .intro .email span {display: none}
+}
+@media (max-width: 570px) {
+  .intro .email {width: 44px}
+  .intro .email svg {width: 19px}
+}
+@media (max-width: 370px) {
+  .intro .actions {gap: 5px}
+  .intro .actions .btn {gap: 3px}
 }
 
 /* Optional tools */

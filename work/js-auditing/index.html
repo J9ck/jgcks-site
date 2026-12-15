@@ -3,8 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>J &amp; S Auditing | Jack Doyle</title>
-  <meta name="description" content="Steven Yoc and I built an iOS app that turns photos of receipts into structured data you can open in a spreadsheet.">
+  <title>J &amp; S Auditing | iOS Receipt Scanner | Jack Doyle</title>
+  <meta name="description" content="Jack Doyle and Steven Yoc built an iPhone receipt scanner with SwiftUI, VisionKit and AWS Textract. Watch the demo and try a sample CSV export.">
+  <meta name="author" content="Jack Doyle">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="canonical" href="https://www.jgcks.com/work/js-auditing/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.jgcks.com/work/js-auditing/">
+  <meta property="og:title" content="J &amp; S Auditing | iOS Receipt Scanner | Jack Doyle">
+  <meta property="og:description" content="Jack Doyle and Steven Yoc built an iPhone receipt scanner with SwiftUI, VisionKit and AWS Textract. Watch the demo and try a sample CSV export.">
+  <meta property="og:image" content="https://www.jgcks.com/assets/js-auditing.webp">
+  <meta property="og:image:alt" content="J &amp; S Auditing on iPhone with receipt scanning and export controls">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "url": "https://www.jgcks.com/work/js-auditing/",
+    "description": "Jack Doyle and Steven Yoc built an iPhone receipt scanner with SwiftUI, VisionKit and AWS Textract. Watch the demo and try a sample CSV export.",
+    "headline": "J & S Auditing | iOS Receipt Scanner",
+    "image": "https://www.jgcks.com/assets/js-auditing.webp",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.jgcks.com/#jack-doyle",
+      "name": "Jack Doyle",
+      "url": "https://www.jgcks.com/"
+    },
+    "mainEntityOfPage": "https://www.jgcks.com/work/js-auditing/"
+  }
+  </script>
   <link rel="icon" href="/assets/mark.svg">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/case.css">
@@ -23,7 +50,7 @@
       <div>
         <div class="eyebrow">02 / iOS · Document processing</div>
         <h1>J &amp; S Auditing</h1>
-        <p>Steven Yoc and I started J &amp; S Auditing as a class project. We wanted to help small business owners get a pile of receipts into a spreadsheet without typing in every purchase. We ended up shipping it as an iPhone app.</p>
+        <p>Steven Yoc and I wanted to help small business owners get a pile of receipts into a spreadsheet without typing in every purchase. What started as a class project is now an iPhone app on the App Store.</p>
         <a class="btn primary" href="https://apps.apple.com/us/app/j-s-auditing/id6837369265">View on the App Store<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
         <a class="watch-demo" href="#app-demo">Watch demo ↓</a>
       </div>
@@ -33,7 +60,7 @@
       <div>
         <h2>How the scan works</h2>
         <p>On a receipt, the subtotal, tax and final total can sit right on top of each other. We needed to get each amount into the right column.</p>
-        <p>We built the app in SwiftUI. VisionKit handles the scan, and AWS Textract pulls out the vendor, date, amounts, and line items. The app can take a scan, a picture from your library, or a file. We chose CSV for the output so you can open the records in the spreadsheet you already use.</p>
+        <p>We built the app in Swift with SwiftUI. You can scan a receipt with VisionKit, pick a photo from your library or open a file. AWS Textract reads the text and identifies the vendor, date, amounts and line items. We export those fields as a CSV file so you can use the spreadsheet you already have.</p>
         <p class="note" id="demo-note">In the demo, I scan a receipt, check the line items Textract picked up, and compare spending by date and vendor. Then I export the receipts to a CSV file.</p>
       </div>
       <div id="app-demo">
@@ -97,7 +124,7 @@ DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
     </section>
     <section>
       <h2>Checking the total</h2>
-      <p>I’d still check the total against the receipt. A faint decimal point is easy for OCR to miss. In the example above, the $10.00 subtotal plus $0.70 in tax should match the $10.70 total in the CSV.</p>
+      <p>I’d still check the total against the receipt. A faint decimal point is easy for text recognition software to miss. In the example above, the $10.00 subtotal plus $0.70 in tax should match the $10.70 total in the CSV.</p>
     </section>
 
     <div class="next">

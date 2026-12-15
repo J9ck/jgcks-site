@@ -101,6 +101,23 @@ if (typeof lab.showModal === 'function') {
 // The same project notes ground both the instant answers and the optional model.
 const profile = [
   {
+    verifiedOnly: true,
+    match: /github (achievements?|badges?)|pull shark|quickdraw|yolo/i,
+    answer: 'Jack’s GitHub achievements include Pull Shark, Quickdraw and YOLO.',
+    label: 'View GitHub achievements', url: 'https://github.com/J9ck?tab=achievements'
+  },
+  {
+    verifiedOnly: true,
+    match: /award|honou?r|scholarship|kentucky|colonel|dean.?s list|achievement/i,
+    answer: 'Jack received the Anchor Award at Rhode Island College in 2022 and a scholarship in 2023. He made the Dean’s List in fall 2025 and was commissioned a Kentucky Colonel in June 2026.',
+    label: 'See awards and honors', url: '/#honors'
+  },
+  {
+    match: /skills?\b(?! for rhode island)|tech(nical)? stack|programming languages|technologies/i,
+    answer: 'Jack uses Swift and SwiftUI for iPhone apps, Python and PyTorch for computer vision, and SQL and Power BI for reporting. At work he builds application workflows with Microsoft Dataverse and Power Automate.',
+    label: 'View Resume (PDF)', url: '/resume'
+  },
+  {
     question: 'How did you build ASL Vision?',
     match: /\basl\b|vision\b|landmark|mediapipe|pytorch|sign language|camera|fingerspell/i,
     answer: 'Jack uses MediaPipe to track landmarks in camera frames. ASL Vision recognizes individual letters, builds up spelled text, and uses a PyTorch Conformer for a vocabulary of 250 signs. It can’t replace an interpreter.',
@@ -113,7 +130,7 @@ const profile = [
     label: 'Walk through a sample receipt', url: '/work/js-auditing/'
   },
   {
-    question: 'What did you automate at PrepareRI?',
+    question: 'How does the Slack leaderboard work?',
     match: /prepare|slack|python|sharepoint|power bi|challenge|leaderboard|excel|\bbot\b|dataverse|salesforce|jotform|formassembly|power apps/i,
     answer: 'At Skills for Rhode Island’s Future, Jack built a Python bot that ranked PrepareRI challenge scores from SharePoint Excel data and posted standings in Slack. The same data fed Power BI reports. He now leads a separate migration from Salesforce to Dataverse.',
     label: 'Read about PrepareRI', url: '/work/prepareri/'
@@ -129,7 +146,6 @@ const profile = [
     label: 'Get Cashin’', url: '/cashin'
   },
   {
-    question: 'What do you do at 90.7 WXIN?',
     match: /wxin|radio|streaming|90[.]7/i,
     answer: 'Jack built the site for 90.7 WXIN and connected the live audio stream. He also trains new members in the studio.',
     label: 'Listen to WXIN', url: 'https://ricradio.org'
@@ -151,18 +167,8 @@ const profile = [
   },
   {
     match: /teach|mentor|bus[- ]?100/i,
-    answer: 'Jack is a BUS 100 teaching assistant at Rhode Island College. He helps students in their first year work on projects for companies like Citizens Bank.',
+    answer: 'As a teaching assistant at Rhode Island College, Jack helps students in an introductory business course work on projects for companies like Citizens Bank.',
     label: 'More about teaching', url: '/#about'
-  },
-  {
-    match: /github (achievements?|badges?)|pull shark|quickdraw|yolo/i,
-    answer: 'Jack’s GitHub achievements include Pull Shark, Quickdraw and YOLO.',
-    label: 'View GitHub achievements', url: 'https://github.com/J9ck?tab=achievements'
-  },
-  {
-    match: /award|honou?r|scholarship|kentucky|colonel|rising star|dean.?s list|achievement/i,
-    answer: 'Jack received the Anchor Award at RIC in 2022, then the Rising Star Award and a scholarship in 2023. He made the Dean’s List in fall 2025 and was commissioned a Kentucky Colonel in June 2026.',
-    label: 'See awards and honors', url: '/#honors'
   },
   {
     match: /publication|profile|motif|snapshot|article|\bpress\b|interview/i,
@@ -177,7 +183,7 @@ const profile = [
   {
     match: /student government|treasurer|deputy speaker|parliament|leadership/i,
     answer: 'Jack served as deputy speaker in Student Community Government, organized town halls and reviewed student surveys. He’s also the treasurer at Anchor TV.',
-    label: 'Read about campus roles', url: '/#experience'
+    label: 'More about his leadership', url: '/#experience'
   },
   {
     match: /saa[- ]?c03|aws exam|certifi/i,
@@ -186,13 +192,14 @@ const profile = [
   },
   {
     match: /contract|freelance|web design|anchor/i,
-    answer: 'Jack has done contract web work for WXIN, Anchor TV, The Anchor Newspaper, and Student Community Government at RIC.',
-    label: 'About his campus work', url: '/#about'
+    answer: 'Jack built and maintained websites for a radio station, a TV station, a newspaper and the student government at Rhode Island College. He also connected the live stream for 90.7 WXIN.',
+    label: 'About his web work', url: '/#about'
   },
   {
+    question: 'Which iPhone apps has Jack shipped?',
     match: /\bios\b|iphone|apps|swift/i,
     answer: 'Jack shipped three iPhone apps. He built J & S Auditing with Steven Yoc, Romindr for important dates, and Cashin’ for daily spending.',
-    label: 'Browse his apps', url: '/ios'
+    label: 'Browse his apps', url: 'https://apps.apple.com/us/developer/jack-doyle/id1872220985'
   },
   {
     match: /resume|\bcv\b|experience/i,
@@ -205,13 +212,18 @@ const profile = [
     label: 'Contact Jack', url: '/#contact'
   },
   {
-    match: /college|education|stud(y|ies)|degree|about jack|who is/i,
+    match: /about jack|who is|what (has|does) jack (build|do)|what has jack built/i,
+    answer: 'Jack Doyle is a software engineer based in Providence, Rhode Island. He builds iPhone apps and computer vision tools and works as a Data & Systems Developer at Skills for Rhode Island’s Future.',
+    label: 'About Jack', url: '/#about'
+  },
+  {
+    match: /college|education|stud(y|ies)|degree|graduat/i,
     answer: 'Jack is double majoring in computer science and AI at Rhode Island College, with a minor in cybersecurity. He expects to graduate in May 2027.',
     label: 'About Jack', url: '/#about'
   }
 ];
 const general = {
-  answer: 'You can ask about Jack’s apps, awards, teaching at RIC or his work at the radio station.',
+  answer: 'Ask me about Jack’s projects, technical skills, work experience or how to get in touch.',
   label: 'See selected work', url: '/#work'
 };
 const answer = document.querySelector('#answer');
@@ -270,7 +282,7 @@ document.querySelector('#ask').addEventListener('submit', async event => {
   const topic = profile.find(item => item.match.test(plain)) || general;
   const id = ++latest;
   reply(topic);
-  if (!model || busy) return;
+  if (topic.verifiedOnly || !model || busy) return;
   busy = true;
   try {
     const result = await model.chat.completions.create({
