@@ -240,7 +240,10 @@
     <div class="lab-top">
       <h2 id="lab-title"><img src="/assets/mark.svg" width="30" height="30" alt="">The Lab</h2>
       <p id="lab-status" role="status">Choose a project or talk to Ziggy.</p>
-      <form method="dialog"><button class="btn close-lab">Exit Lab <span aria-hidden="true">×</span></button></form>
+      <form class="lab-actions" method="dialog">
+        <button type="button" class="btn close-lab" data-dialog="experiments" hidden>Experiments</button>
+        <button class="btn close-lab">Exit Lab <span aria-hidden="true">×</span></button>
+      </form>
     </div>
     <div class="workbench">
       <div id="bench"></div>
@@ -331,6 +334,20 @@
         </div>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="experiments" aria-labelledby="experiments-title">
+    <h2 id="experiments-title">Lab experiments</h2>
+    <p>Two small builds I made to answer a question.</p>
+    <section aria-labelledby="cache-experiment">
+      <h3 id="cache-experiment">CPU cache simulator</h3>
+      <p>Karina, Mohammed and I wrote a Java simulator that takes memory reads and writes and shows what the cache keeps or evicts. I wanted to see why reading the same address twice doesn’t always mean a cache hit. <a href="https://github.com/J9ck/CSCI313-Cache">Read the source →</a></p>
+    </section>
+    <section aria-labelledby="compression-experiment">
+      <h3 id="compression-experiment">Text compression for a chip in my hand</h3>
+      <p>For my NLP capstone, I used byte pair encoding to fit more text on a tiny NFC chip. One 371-byte sample took 88 bytes to store, with the decoding dictionary kept off the chip.</p>
+    </section>
+    <form method="dialog"><button class="btn close-lab" autofocus>Back to Lab</button></form>
   </dialog>
   <dialog id="ziggy" aria-labelledby="ziggy-title">
     <form method="dialog"><button class="close" aria-label="Close Ziggy">×</button></form>

@@ -1,6 +1,7 @@
 // Only expose controls that have a working dialog. The portfolio itself is static.
 const lab = document.querySelector('#lab');
 const ziggy = document.querySelector('#ziggy');
+const experiments = document.querySelector('#experiments');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const bench = document.querySelector('#bench');
 const status = document.querySelector('#lab-status');
@@ -87,6 +88,8 @@ if (typeof lab.showModal === 'function') {
       if (button.dataset.dialog === 'lab') {
         lab.showModal();
         showBench();
+      } else if (button.dataset.dialog === 'experiments') {
+        experiments.showModal();
       } else {
         ziggy.showModal();
       }
