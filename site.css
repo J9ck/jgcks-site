@@ -426,3 +426,7 @@ summary {cursor: pointer; font-size: .88rem; color: var(--muted); padding: 10px 
   .lab-dock .view-controls button {min-height: 36px}
   .lab-dock .tools button {font-size: clamp(.6rem, 1.5vw, .72rem)}
 }
+
+.lab-actions {display: flex; align-items: center; gap: 6px}
+#experiments section + section {border-top: 1px solid var(--line); padding-top: 14px}
+#experiments a {text-decoration: underline; text-underline-offset: 3px}
