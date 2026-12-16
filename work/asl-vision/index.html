@@ -45,25 +45,36 @@
     </div>
   </header>
   <main class="wrap case">
-    <div class="case-hero">
+    <div class="case-hero vision-intro">
       <div>
         <div class="eyebrow">01 / Computer vision</div>
         <h1>ASL Vision</h1>
-        <p>My first model recognized the American Sign Language (ASL) alphabet in the dataset I used. When I tried signing those same letters in front of my webcam, a change in lighting was enough to throw it off.</p>
-        <a class="btn primary" href="https://asl.jgcks.com/">Try Live Demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
-        <p class="note">The demo opens on a separate site that uses your camera.</p>
+        <p>I built a webcam demo that can read fingerspelling and recognize 250 signs in American Sign Language (ASL). Early on, just turning on a light could throw off a prediction.</p>
+        <a class="btn primary" href="https://asl.jgcks.com/">Try the live demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+        <p class="note">Opens asl.jgcks.com and requires camera access.</p>
       </div>
+      <fieldset class="poses">
+        <legend class="kicker">Compare hand shapes</legend>
+        <label><input type="radio" name="letter" value="u">U<span> · Together</span></label>
+        <label><input type="radio" name="letter" value="v" checked>V<span> · Apart</span></label>
+        <svg class="pose-u" role="img" aria-label="Illustration of U with the index and middle fingers together">
+          <use href="/assets/projects.svg#u"/>
+        </svg>
+        <svg class="pose-v" role="img" aria-label="Illustration of V with the index and middle fingers spread apart">
+          <use href="/assets/projects.svg#v"/>
+        </svg>
+      </fieldset>
     </div>
     <section>
-      <h2>Why I picked ASL</h2>
-      <p>I’ve kept my Duolingo streak going because I like learning languages. When I started studying computer vision, I wanted to see if I could get a webcam to recognize a letter I signed.</p>
+      <h2>From language practice to computer vision</h2>
+      <p>I like learning languages enough to keep a Duolingo streak going. When I started studying computer vision, I wondered if I could teach my webcam to read a letter I signed. My first model recognized letters in the training images, but the same hand shape looked different when the lighting changed.</p>
     </section>
     <section>
-      <h2>What I changed</h2>
-      <p>I could hold my hand still and get a different image just by turning on a light. I needed a way to describe the shape of my hand. I use MediaPipe to find 21 points, called landmarks, in each frame. I measure their positions relative to my wrist and use the distance to my middle knuckle to set the scale.</p>
-      <p>The letter model now gets coordinates. Take U and V. Both have two fingers up, but the gap between the fingertips helps tell them apart. I can measure that gap directly.</p>
+      <h2>Tracking 21 points on a hand</h2>
+      <p>I switched to describing the shape of my hand with coordinates. MediaPipe finds 21 points, called landmarks, in each frame. I measure their positions relative to my wrist and use the distance to my middle knuckle to set the scale.</p>
+      <p>Take U and V. In both letters, the index and middle fingers point up. For U they touch. For V they spread apart. With coordinates, I can measure that gap directly.</p>
       <figure class="panel">
-        <figcaption class="kicker">Pipeline diagram · illustrated example</figcaption>
+        <figcaption class="kicker">How a V reaches the screen</figcaption>
         <ol class="pipeline">
           <li>
             <svg viewBox="0 0 80 60" aria-hidden="true">

@@ -45,29 +45,28 @@
     </div>
   </header>
   <main class="wrap case">
-    <div class="case-hero">
+    <div class="case-hero program-intro">
       <div>
         <div class="eyebrow">03 / Data automation</div>
         <h1>PrepareRI</h1>
-        <p>PrepareRI helps high school students in Rhode Island find internships. As an AmeriCorps fellow, I handed out equipment and ran challenges where students earned points. We had to add up the scores by hand every time someone wanted to know who was ahead.</p>
+        <p>At PrepareRI, we added up challenge scores by hand every time a student asked who was winning. I built a Python bot that could post the standings directly in Slack.</p>
         <a class="btn primary" href="https://www.linkedin.com/in/j9ck">My experience on LinkedIn<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
-
       </div>
+      <figure class="program-map">
+        <figcaption class="kicker">Challenge data flow</figcaption>
+        <div class="flow">
+          <div><b>Excel on SharePoint</b>Challenge activity</div>
+          <span aria-hidden="true">↓</span>
+          <div><b>Python bot → Slack</b>Standings for students</div>
+          <span aria-hidden="true">↓</span>
+          <div><b>Power BI</b>Participation reports for staff</div>
+        </div>
+      </figure>
     </div>
     <section>
       <h2>A live leaderboard in Slack</h2>
-      <p>The challenge data was already in an Excel workbook on SharePoint. I wrote a Python bot to read that workbook, apply the scoring rules, and post the standings in Slack.</p>
-      <p>Students could check the standings in Slack without waiting for us to tally scores. I used the same workbook for Power BI reports so staff could see which challenges students took part in.</p>
-      <figure class="panel">
-        <figcaption class="kicker">Data flow · no student records shown</figcaption>
-        <div class="flow">
-          <div><b>Excel on SharePoint</b>Challenge activity</div>
-          <span aria-hidden="true">→</span>
-          <div><b>Python bot → Slack</b>Scores and standings</div>
-          <span aria-hidden="true">→</span>
-          <div><b>Power BI</b>Program reporting</div>
-        </div>
-      </figure>
+      <p>PrepareRI helps Rhode Island high school students find internships. As an AmeriCorps fellow, I ran challenges where students earned points. We tracked participation in an Excel workbook on SharePoint.</p>
+      <p>I used that workbook in two ways. The bot read each entry and applied the scoring rules for the leaderboard. Power BI reports showed staff which challenges students took part in.</p>
     </section>
     <section>
       <h2>How staff review internship applications</h2>
