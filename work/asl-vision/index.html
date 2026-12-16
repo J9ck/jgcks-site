@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASL Vision | Sign Language Recognition | Jack Doyle</title>
+  <meta name="description" content="Jack Doyle built a webcam demo that recognizes 250 American Sign Language signs. See how MediaPipe tracks hand motion and a PyTorch model predicts words.">
+  <meta name="author" content="Jack Doyle">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="canonical" href="https://www.jgcks.com/work/asl-vision/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.jgcks.com/work/asl-vision/">
+  <meta property="og:title" content="ASL Vision | Sign Language Recognition | Jack Doyle">
+  <meta property="og:description" content="Jack Doyle built a webcam demo that recognizes 250 American Sign Language signs. See how MediaPipe tracks hand motion and a PyTorch model predicts words.">
+  <meta property="og:image" content="https://www.jgcks.com/ASL/ASL%20SIGNS.jpg">
+  <meta property="og:image:alt" content="Hand shapes from the American Sign Language alphabet">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "url": "https://www.jgcks.com/work/asl-vision/",
+    "description": "Jack Doyle built a webcam demo that recognizes 250 American Sign Language signs. See how MediaPipe tracks hand motion and a PyTorch model predicts words.",
+    "headline": "ASL Vision | Sign Language Recognition",
+    "image": "https://www.jgcks.com/ASL/ASL%20SIGNS.jpg",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.jgcks.com/#jack-doyle",
+      "name": "Jack Doyle",
+      "url": "https://www.jgcks.com/"
+    },
+    "mainEntityOfPage": "https://www.jgcks.com/work/asl-vision/"
+  }
+  </script>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case.css">
+</head>
+<body class="mint">
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
+      <a class="back" href="/#work">← All work</a>
+      <a class="btn" href="/resume">Resume<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap case">
+    <div class="case-hero vision-intro">
+      <div>
+        <div class="eyebrow">01 / Computer vision</div>
+        <h1>ASL Vision</h1>
+        <p>I built a webcam demo that can read fingerspelling and recognize 250 signs in American Sign Language (ASL). Early on, just turning on a light could throw off a prediction.</p>
+        <a class="btn primary" href="https://asl.jgcks.com/">Try the live demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+        <p class="note">Opens asl.jgcks.com and requires camera access.</p>
+      </div>
+      <fieldset class="poses">
+        <legend class="kicker">Compare hand shapes</legend>
+        <label><input type="radio" name="letter" value="u">U<span> · Together</span></label>
+        <label><input type="radio" name="letter" value="v" checked>V<span> · Apart</span></label>
+        <svg class="pose-u" role="img" aria-label="Illustration of U with the index and middle fingers together">
+          <use href="/assets/projects.svg#u"/>
+        </svg>
+        <svg class="pose-v" role="img" aria-label="Illustration of V with the index and middle fingers spread apart">
+          <use href="/assets/projects.svg#v"/>
+        </svg>
+      </fieldset>
+    </div>
+    <section>
+      <h2>From language practice to computer vision</h2>
+      <p>I like learning languages enough to keep a Duolingo streak going. When I started studying computer vision, I wondered if I could teach my webcam to read a letter I signed. My first model recognized letters in the training images, but the same hand shape looked different when the lighting changed.</p>
+    </section>
+    <section>
+      <h2>Tracking 21 points on a hand</h2>
+      <p>I switched to describing the shape of my hand with coordinates. MediaPipe finds 21 points, called landmarks, in each frame. I measure their positions relative to my wrist and use the distance to my middle knuckle to set the scale.</p>
+      <p>Take U and V. In both letters, the index and middle fingers point up. For U they touch. For V they spread apart. With coordinates, I can measure that gap directly.</p>
+      <figure class="panel">
+        <figcaption class="kicker">How a V reaches the screen</figcaption>
+        <ol class="pipeline">
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <rect x="6" y="6" width="68" height="48" rx="6"/>
+              <path d="M32 46 22 31q-2-6 4-4l7 6-6-17q1-6 5-2l7 15 5-16q4-4 5 2l-3 16q6-6 8 1 6-1 3 6l-6 8Z" fill="currentColor" fill-opacity=".2"/>
+            </svg>
+            <b>Frame</b>Hand in view
+          </li>
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true">
+              <path d="m40 50-10-9-8-12m18 21-5-20-5-16m10 36 3-20 4-17m-7 37 9-17 1 6m-10 11 15-16-1 6M30 41l5-11h8l6 3 6 1"/>
+              <path d="M40 50h0M30 41h0M22 29h0M35 30h0M30 14h0M43 30h0M47 13h0M49 33h0M50 39h0M55 34h0M54 40h0" stroke-width="5"/>
+            </svg>
+            <b>Landmarks</b>Joint positions
+          </li>
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M17 16h46M17 30h15m-15 14h7" stroke-width="7"/></svg>
+            <b>Prediction</b>Likely letter V
+          </li>
+          <li>
+            <svg viewBox="0 0 80 60" aria-hidden="true"><text x="18" y="44" font-size="40" fill="currentColor" stroke="none">V</text><path d="M50 43h13" stroke-width="4"/></svg>
+            <b>Text</b>V appears
+          </li>
+        </ol>
+      </figure>
+    </section>
+    <section>
+      <h2>A still frame misses J and Z</h2>
+      <p>Freeze the start of a J and it looks like an I. The difference is the hook you trace with your pinky. I keep a short trail of fingertip positions across frames so I can look for that hook. For Z, I follow the index finger as it moves across, diagonally back, and across again.</p>
+    </section>
+    <section>
+      <h2>Three ways to try it</h2>
+      <dl>
+        <div><dt>Letters</dt><dd>Hold a letter steady until it registers. For J and Z, trace the motion.</dd></div>
+        <div><dt>Spell</dt><dd>Fingerspell a name or word, then pause. The model decodes the sequence into text in one go, so you don’t have to stop at every letter.</dd></div>
+        <div><dt>Words</dt><dd>Try one of the 250 signs in the vocabulary. A PyTorch Conformer model uses movement across frames, including hand, pose, and face landmarks, to predict a word.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>Where it can get things wrong</h2>
+      <p>The hand tracker still needs a clear view. If your pinky leaves the frame halfway through a J, I lose the hook. And if you sign a word the model hasn’t learned, it can guess a familiar one instead. ASL Vision is a prototype with a limited vocabulary. It can’t replace a qualified ASL interpreter.</p>
+    </section>
+
+    <div class="next">
+      <a class="back" href="/#work">← All work</a>
+      <a href="/work/js-auditing/">Next <strong>J &amp; S Auditing →</strong></a>
+    </div>
+  </main>
+</body>
+</html>

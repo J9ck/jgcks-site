@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J &amp; S Auditing | iOS Receipt Scanner | Jack Doyle</title>
+  <meta name="description" content="Jack Doyle and Steven Yoc built an iPhone receipt scanner with SwiftUI, VisionKit and AWS Textract. Watch the demo and try a sample CSV export.">
+  <meta name="author" content="Jack Doyle">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="canonical" href="https://www.jgcks.com/work/js-auditing/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.jgcks.com/work/js-auditing/">
+  <meta property="og:title" content="J &amp; S Auditing | iOS Receipt Scanner | Jack Doyle">
+  <meta property="og:description" content="Jack Doyle and Steven Yoc built an iPhone receipt scanner with SwiftUI, VisionKit and AWS Textract. Watch the demo and try a sample CSV export.">
+  <meta property="og:image" content="https://www.jgcks.com/assets/js-auditing.webp">
+  <meta property="og:image:alt" content="J &amp; S Auditing on iPhone with receipt scanning and export controls">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "url": "https://www.jgcks.com/work/js-auditing/",
+    "description": "Jack Doyle and Steven Yoc built an iPhone receipt scanner with SwiftUI, VisionKit and AWS Textract. Watch the demo and try a sample CSV export.",
+    "headline": "J & S Auditing | iOS Receipt Scanner",
+    "image": "https://www.jgcks.com/assets/js-auditing.webp",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.jgcks.com/#jack-doyle",
+      "name": "Jack Doyle",
+      "url": "https://www.jgcks.com/"
+    },
+    "mainEntityOfPage": "https://www.jgcks.com/work/js-auditing/"
+  }
+  </script>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case.css">
+  <script defer src="/receipt.js"></script>
+</head>
+<body class="violet">
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
+      <a class="back" href="/#work">← All work</a>
+      <a class="btn" href="/resume">Resume<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap case">
+    <div class="case-hero audit-intro">
+      <div>
+        <div class="eyebrow">02 / iOS · Document processing</div>
+        <h1>J &amp; S Auditing</h1>
+        <p>Steven Yoc and I turned a class project into an iPhone app for small business owners. Scan a stack of receipts and export the purchases to a spreadsheet without typing in each total.</p>
+        <a class="btn primary" href="https://apps.apple.com/us/app/j-s-auditing/id6837369265">View on the App Store<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+        <a class="watch-demo" href="#app-demo">Watch demo ↓</a>
+      </div>
+      <img class="app-screen" src="/assets/js-auditing.webp" width="780" height="1052" alt="J &amp; S Auditing on iPhone, with options to scan a paper receipt, choose a file, or export receipts to CSV">
+    </div>
+    <section class="audit-demo">
+      <div>
+        <h2>How the scan works</h2>
+        <p>On a receipt, the subtotal, tax and final total can sit right on top of each other. We needed to get each amount into the right column.</p>
+        <p>We built the app in Swift with SwiftUI. You can scan a receipt with VisionKit, pick a photo from your library or open a file. AWS Textract reads the text and identifies the vendor, date, amounts and line items. We export those fields as a CSV file so you can use the spreadsheet you already have.</p>
+        <p class="note" id="demo-note">In the demo, I scan a receipt, check the line items Textract picked up, and compare spending by date and vendor. Then I export the receipts to a CSV file.</p>
+      </div>
+      <div id="app-demo">
+        <video id="receipt-video" class="app-screen" controls playsinline preload="none" width="720" height="1560"
+          src="/assets/js-auditing.mp4" poster="/assets/js-auditing-poster.webp"
+          aria-label="J &amp; S Auditing receipt scan demo" aria-describedby="demo-note">
+          <a href="/assets/js-auditing.mp4">Watch the app demo (MP4)</a>
+        </video>
+        <button id="play-demo" aria-controls="receipt-video" hidden>
+          <span class="btn primary"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play demo</span>
+        </button>
+        <a id="demo-fallback" class="btn" href="/assets/js-auditing.mp4" hidden>Open demo (MP4) ↗</a>
+      </div>
+    </section>
+    <section>
+      <h2>Try a sample receipt</h2>
+      <div class="panel walkthrough">
+        <p class="kicker">Sample data · simulated scan</p>
+        <div id="steps" hidden>
+          <button aria-controls="receipt">1. Receipt</button>
+          <button aria-controls="fields">2. Fields</button>
+          <button aria-controls="csv">3. CSV</button>
+        </div>
+        <div id="receipt" class="stage">
+          <div class="paper">
+            <b>DEMO COFFEE CO.</b>
+            <time datetime="2026-03-12">03/12/2026</time>
+            <div>2 × Coffee <span>$7.00</span></div>
+            <div>1 × Bagel <span>$3.00</span></div>
+            <div>Subtotal <span>$10.00</span></div>
+            <div>Tax <span>$0.70</span></div>
+            <strong>Total <span>$10.70</span></strong>
+          </div>
+          <div><h3>Photograph a receipt</h3><p>This sample has two coffees and a bagel. The total comes to $10.70 with tax.</p></div>
+        </div>
+        <div id="fields" class="stage">
+          <table aria-label="Illustrative Textract fields">
+            <tbody>
+              <tr><th>VENDOR_NAME</th><td>DEMO COFFEE CO.</td></tr>
+              <tr><th>INVOICE_RECEIPT_DATE</th><td>03/12/2026</td></tr>
+              <tr><th>SUBTOTAL</th><td>$10.00</td></tr>
+              <tr><th>TAX</th><td>$0.70</td></tr>
+              <tr><th>TOTAL</th><td>$10.70</td></tr>
+            </tbody>
+          </table>
+          <div><h3>Identify the fields</h3><p>Textract labels the $10.00 subtotal, $0.70 tax and $10.70 total separately.</p></div>
+        </div>
+        <div id="csv" class="stage">
+          <pre tabindex="0" aria-label="Example CSV"><code>vendor,date,subtotal,tax,total
+DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
+          <div><h3>Export one row</h3><p>The CSV puts the year first and leaves out dollar signs so you can add up the totals in a spreadsheet.</p>
+            <a id="download" hidden download="sample-receipt.csv">Download sample CSV ↓</a>
+          </div>
+        </div>
+        <div class="controls" hidden>
+          <button id="previous" class="btn">← Back</button>
+          <span role="status" id="progress"></span>
+          <button id="next" class="btn primary">Next →</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Checking the total</h2>
+      <p>I’d still check the total against the receipt. A faint decimal point is easy for text recognition software to miss. In the example above, the $10.00 subtotal plus $0.70 in tax should match the $10.70 total in the CSV.</p>
+    </section>
+
+    <div class="next">
+      <a class="back" href="/#work">← All work</a>
+      <a href="/work/prepareri/">Next <strong>PrepareRI →</strong></a>
+    </div>
+  </main>
+</body>
+</html>

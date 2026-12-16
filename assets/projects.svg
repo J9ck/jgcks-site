@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Hand landmarks in wrist-relative coordinates. The two extended fingers
+       share their knuckles across poses. -->
+  <defs>
+    <marker id="point" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4" markerHeight="4">
+      <circle cx="4" cy="4" r="3.5" fill="#b0ffe7" stroke="#23604e"/>
+    </marker>
+    <g id="palm">
+      <path d="M64 100 43 59 65 54 82 57 96 66Z" fill="currentColor" fill-opacity=".1"/>
+      <g marker-start="url(#point)" marker-mid="url(#point)" marker-end="url(#point)">
+        <path d="M64 100 43 59 65 54 82 57 96 66 64 100"/>
+        <path d="M64 100 43 88 32 74 48 68 68 72"/>
+        <path d="M82 57 82 48 75 63 73 79"/>
+        <path d="M96 66 100 59 93 73 86 83"/>
+      </g>
+    </g>
+  </defs>
+  <symbol id="v" viewBox="0 0 128 112">
+    <use href="#palm"/>
+    <path d="M43 59 35 39 29 26 24 15M65 54 71 35 76 22 80 10" marker-mid="url(#point)" marker-end="url(#point)"/>
+  </symbol>
+  <symbol id="u" viewBox="0 0 128 112">
+    <use href="#palm"/>
+    <path d="M43 59 45 39 46 26 47 15M65 54 63 35 62 22 61 10" marker-mid="url(#point)" marker-end="url(#point)"/>
+  </symbol>
+</svg>

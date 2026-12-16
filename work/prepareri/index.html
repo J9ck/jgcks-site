@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrepareRI | Python Automation and Data Systems | Jack Doyle</title>
+  <meta name="description" content="Jack Doyle built a Python leaderboard for Slack and used SharePoint data in Power BI. He now leads a Salesforce migration to Microsoft Dataverse.">
+  <meta name="author" content="Jack Doyle">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="canonical" href="https://www.jgcks.com/work/prepareri/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.jgcks.com/work/prepareri/">
+  <meta property="og:title" content="PrepareRI | Python Automation and Data Systems | Jack Doyle">
+  <meta property="og:description" content="Jack Doyle built a Python leaderboard for Slack and used SharePoint data in Power BI. He now leads a Salesforce migration to Microsoft Dataverse.">
+  <meta property="og:image" content="https://www.jgcks.com/me.png">
+  <meta property="og:image:alt" content="Jack Doyle presenting at a microphone">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "url": "https://www.jgcks.com/work/prepareri/",
+    "description": "Jack Doyle built a Python leaderboard for Slack and used SharePoint data in Power BI. He now leads a Salesforce migration to Microsoft Dataverse.",
+    "headline": "PrepareRI | Python Automation and Data Systems",
+    "image": "https://www.jgcks.com/me.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.jgcks.com/#jack-doyle",
+      "name": "Jack Doyle",
+      "url": "https://www.jgcks.com/"
+    },
+    "mainEntityOfPage": "https://www.jgcks.com/work/prepareri/"
+  }
+  </script>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case.css">
+</head>
+<body class="gold">
+  <header>
+    <div class="wrap top">
+      <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
+      <a class="back" href="/#work">← All work</a>
+      <a class="btn" href="/resume">Resume<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap case">
+    <div class="case-hero program-intro">
+      <div>
+        <div class="eyebrow">03 / Data automation</div>
+        <h1>PrepareRI</h1>
+        <p>At PrepareRI, we added up challenge scores by hand every time a student asked who was winning. I built a Python bot that could post the standings directly in Slack.</p>
+        <a class="btn primary" href="https://www.linkedin.com/in/j9ck">My experience on LinkedIn<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+      </div>
+      <figure class="program-map">
+        <figcaption class="kicker">Challenge data flow</figcaption>
+        <div class="flow">
+          <div><b>Excel on SharePoint</b>Challenge activity</div>
+          <span aria-hidden="true">↓</span>
+          <div><b>Python bot → Slack</b>Standings for students</div>
+          <span aria-hidden="true">↓</span>
+          <div><b>Power BI</b>Participation reports for staff</div>
+        </div>
+      </figure>
+    </div>
+    <section>
+      <h2>A live leaderboard in Slack</h2>
+      <p>PrepareRI helps Rhode Island high school students find internships. As an AmeriCorps fellow, I ran challenges where students earned points. We tracked participation in an Excel workbook on SharePoint.</p>
+      <p>I used that workbook in two ways. The bot read each entry and applied the scoring rules for the leaderboard. Power BI reports showed staff which challenges students took part in.</p>
+    </section>
+    <section>
+      <h2>How staff review internship applications</h2>
+      <p>Later, Skills for Rhode Island’s Future hired me as a Data &amp; Systems Developer. I now lead the move from Salesforce to Microsoft Dataverse for PrepareRI. The program handles more than 1,200 applications.</p>
+      <p>When a student applies through Jotform or FormAssembly, I use Power Automate to bring the application into Dataverse. I build the screens staff use in Power Apps to review those submissions. I also manage who can see each record and keep development separate from production.</p>
+    </section>
+
+    <div class="next">
+      <a class="back" href="/#work">← All work</a>
+      <a href="/work/asl-vision/">Next <strong>ASL Vision →</strong></a>
+    </div>
+  </main>
+</body>
+</html>

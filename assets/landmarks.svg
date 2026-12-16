@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 206" fill="none">
+  <!-- Schematic of the 21 MediaPipe landmarks, grouped by finger. -->
+  <defs>
+    <marker id="joint" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4.4" fill="#a3f1d9" stroke="#24574e" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <path stroke="#55867b" d="M38 28V9h19m154 0h19v19M38 175v19h19m154 0h19v-19"/>
+  <path d="M126 181 91 106 130 95 163 99 185 114Z" fill="#5be4bc" fill-opacity=".06" stroke="#63cdb3" stroke-width="2"/>
+  <g stroke="#60cfb3" stroke-width="2.5" stroke-linejoin="round" marker-start="url(#joint)" marker-mid="url(#joint)" marker-end="url(#joint)">
+    <path d="M126 181 86 159 76 136 102 125 136 129"/>
+    <path d="M91 106 78 71 68 48 60 27"/>
+    <path d="M130 95 141 60 150 36 157 15"/>
+    <path d="M163 99 163 84 146 110 142 138"/>
+    <path d="M185 114 195 106 179 129 167 146"/>
+  </g>
+  <path stroke="#74918c" stroke-dasharray="3 4" d="M204 103h72"/>
+  <path stroke="#a3b8b6" stroke-width="1.5" d="m270 98 6 5-6 5"/>
+  <rect x="292" y="64" width="78" height="78" rx="7" fill="#132922" stroke="#386555"/>
+  <g text-anchor="middle" fill="#9ec8bb" font-family="monospace" font-size="12" letter-spacing="1.4">
+    <text x="331" y="48">PREDICTION</text>
+    <text x="331" y="120" fill="#a3f1d9" font-size="48">V</text>
+  </g>
+</svg>
