@@ -120,3 +120,19 @@ button:disabled {opacity: .5; cursor: default}
   .controls button {min-width: 80px; padding: 0 10px; font-size: .88rem}
   .controls {font-size: .8rem}
 }
+
+/* SkillsRI case study */
+.workforce-flow {display: grid; gap: 8px; margin-top: 18px; text-align: center}
+.workforce-flow > div:not(.workforce-outputs), .workforce-outputs > div {border: 1px solid #524435; background: #221e1b; padding: 14px 9px; border-radius: 10px; color: var(--muted); font-size: .86rem; text-wrap: balance; min-width: 0}
+.workforce-flow b {display: block; color: #fff; font-size: .96rem; margin-bottom: 4px}
+.workforce-flow > span {color: var(--accent); font-size: 1.3rem; line-height: 1}
+.workforce-outputs {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px}
+.workforce-stats {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 28px; padding: 20px 0; border-bottom: 1px solid var(--line)}
+.workforce-stats > div {padding: 0 12px; border-left: 2px solid var(--accent)}
+.workforce-stats b {display: block; color: var(--accent); font-size: clamp(1.25rem,3vw,1.85rem); line-height: 1.2; margin-bottom: 6px; font-variant-numeric: tabular-nums}
+.workforce-stats span {font-size: .91rem; color: var(--muted); line-height: 1.4}
+.case section > .kicker {margin-bottom: 8px}
+@media (max-width: 480px) {
+  .workforce-stats {grid-template-columns: 1fr; gap: 18px}
+  .workforce-stats b {font-size: 1.6rem}
+}

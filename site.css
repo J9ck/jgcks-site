@@ -435,3 +435,8 @@ summary {cursor: pointer; font-size: .88rem; color: var(--muted); padding: 10px 
 .lab-actions {display: flex; align-items: center; gap: 6px}
 #experiments section + section {border-top: 1px solid var(--line); padding-top: 14px}
 #experiments a {text-decoration: underline; text-underline-offset: 3px}
+
+/* SkillsRI project metrics */
+.skills-metrics {width: min(100%, 185px); color: var(--muted); display: grid; gap: 10px}
+.skills-metrics span {display: block; border-left: 2px solid #de9359; padding-left: 9px; overflow-wrap: anywhere}
+.skills-metrics b {display: block; font-size: clamp(.9rem,1.8vw,1.3rem); font-weight: 650; color: #ffb352}

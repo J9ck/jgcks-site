@@ -174,7 +174,7 @@ export function workbench(stacked) {
     }
   }
 
-  // PrepareRI · laptop with an illustrative chart, no student records.
+  // SkillsRI · laptop with an illustrative chart, no student records.
   id = 3;
   housing(0,.22,.17,4.02,.21,3.26,.09,0x999da8);
   box(0,.33,-1.22,3.77,.17,.16,ink);
