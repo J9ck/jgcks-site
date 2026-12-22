@@ -204,14 +204,18 @@ footer.wrap {border-top: 1px solid var(--line); gap: 25px; padding: 24px 0 80px;
   .top:has(nav) {flex-wrap: wrap; row-gap: 0; padding-top: 8px}
   nav {order: 1; width: 100%; justify-content: space-between}
   nav a {min-height: 44px}
-  .hero {display: block; position: relative; padding: 26px 0 18px}
+  /* Keep the portrait beside the heading, even when the introduction grows. */
+  .hero {grid-template-columns: 64% 33%; column-gap: 3%; padding: 26px 0 18px}
+  .intro {display: contents}
+  .intro .motto + p,.intro .actions {grid-column: 1 / -1}
+  .intro .motto + p {margin-top: 16px}
   .eyebrow {font-size: .72rem; letter-spacing: .055em; gap: 9px}
   .eyebrow:before {display: none}
   h1 {font-size: min(10.4vw, 4.5rem); margin: 7px 0 10px}
-  .intro p {font-size: 1.05rem; line-height: 1.48; max-width: 62%; text-wrap: pretty}
-  .intro .motto {font-size: clamp(.9rem, 3.95vw, 1rem); margin-bottom: 7px}
-  .portrait {position: absolute; top: 26px; right: 0; width: 33%; height: calc(100% - 112px); margin: 0; border-radius: 12px}
-  .portrait img {object-position: 35% 42%}
+  .intro p {font-size: 1.05rem; line-height: 1.48; max-width: none}
+  .intro .motto {font-size: clamp(.9rem, 3.95vw, 1rem); margin-bottom: 0}
+  .portrait {grid-column: 2; grid-row: 1 / 4; margin: 0; border-radius: 12px}
+  .portrait img {object-position: 35% 28%}
   .actions {margin-top: 20px; gap: 10px}
   .actions .btn {min-height: 44px; padding: 0 14px}
   .section-title {gap: 10px; margin-bottom: 12px}
@@ -248,7 +252,8 @@ footer.wrap {border-top: 1px solid var(--line); gap: 25px; padding: 24px 0 80px;
   .actions {gap: 8px}
   .actions .btn {font-size: .83rem; gap: 6px; padding: 0; flex: 1}
   .actions svg {width: 16px}
-  .intro p {font-size: .98rem; max-width: 61%}
+  .portrait img {transform: scale(1.48); transform-origin: 12% 28%}
+  .intro p {font-size: 1rem}
   .hero .actions {margin-top: 16px}
   #contact .btn {flex: auto; padding: 0 10px}
 }
