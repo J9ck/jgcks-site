@@ -210,12 +210,12 @@ const profile = [
     label: 'View Resume (PDF)', url: '/resume'
   },
   {
-    match: /contact|hire|email|hiring|meet|reach/i,
-    answer: 'Jack is looking for software engineering roles. Email jack@jgcks.com or use the scheduling link in Contact.',
+    match: /contact|hire|email|hiring|meet|reach|(?:roles?|jobs?|positions?).*looking for|looking for.*(?:roles?|jobs?|positions?)/i,
+    answer: 'Jack is looking for software engineering roles in iOS, computer vision, or data systems. Email jack@jgcks.com or use the scheduling link in Contact.',
     label: 'Contact Jack', url: '/#contact'
   },
   {
-    match: /about jack|who is|what (has|does) jack (build|do)|what has jack built/i,
+    match: /about jack|who is|what (has|does) jack (build|do)|what has jack built|current (?:role|job|position|employer)|where (?:does|do) (?:jack|he|you) work|\b(?:based|located|location)\b/i,
     answer: 'Jack Doyle is a software engineer based in Providence, Rhode Island. He builds iPhone apps and computer vision tools and works as a Data & Systems Developer at Skills for Rhode Island’s Future.',
     label: 'About Jack', url: '/#about'
   },
