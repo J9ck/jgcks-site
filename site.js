@@ -111,14 +111,9 @@ const profile = [
   },
   {
     verifiedOnly: true,
-    match: /^(?!.*(?:skills\s*ri|skills for rhode island|prepare\s*ri|fellow|leaderboard|challenge|incentive|workforce)).*(?:award|honou?r|scholarship|kentucky|colonel|dean.?s list|achievement)/i,
+    match: /^(?!.*(?:skills\s*ri|skills for rhode island|prepare\s*ri|fellow|leaderboard|challenge|incentive|workforce|track|scoring|slack)).*(?:award|honou?r|scholarship|kentucky|colonel|dean.?s list|achievement)/i,
     answer: 'Jack received the Anchor Award at Rhode Island College in 2022 and a scholarship in 2023. He made the Dean’s List in fall 2025 and was commissioned a Kentucky Colonel in June 2026.',
     label: 'See awards and honors', url: '/#honors'
-  },
-  {
-    match: /skills?\b(?!\s*(?:ri\b|for rhode island))|tech(nical)? stack|programming languages|technologies/i,
-    answer: 'Jack uses Swift and SwiftUI for iPhone apps, Python and PyTorch for computer vision, and SQL and Power BI for reporting. At work he builds application workflows with Microsoft Dataverse and Power Automate.',
-    label: 'View Resume (PDF)', url: '/resume'
   },
   {
     question: 'How did you build ASL Vision?',
@@ -134,15 +129,20 @@ const profile = [
   },
   {
     question: 'What did Jack do as a PrepareRI Fellow?',
-    match: /fellow|americorps|slack|leaderboard|scoring|shopify|ecommerce|scholarship|incentive/i,
+    match: /fellow|americorps|slack|leaderboard|scoring|shopify|ecommerce|scholarship|incentive|\bexcel\b/i,
     answer: 'As a PrepareRI AmeriCorps fellow, Jack built Python Slack bots and scoring workflows to track over $27,500 in scholarships and incentives. He supported events and internship placements for more than 200 high school juniors, helped businesses with Shopify and other commerce tools, and served as a technical advisor to the Rhode Island AI Task Force.',
     label: 'Read about his fellowship', url: '/work/prepareri/#fellowship'
   },
   {
     question: 'What does Jack build at SkillsRI?',
-    match: /skills\s*ri|skills for rhode island|prepare\s*ri|small business hub|core adult|employer intake|dataverse|salesforce|jotform|formassembly|power apps|power automate|power bi|springpod|challenge|ai task force|workforce/i,
+    match: /skills\s*ri|skills for rhode island|prepare\s*ri|small business hub|core adult|employer intake|dataverse|salesforce|jotform|formassembly|power apps|power automate|power bi|sharepoint|springpod|challenge|ai task force|workforce/i,
     answer: 'Jack builds the PrepareRI application platform in Dataverse and Power Apps, automates applicant and employer intake, designs shared data for the Small Business Hub and CORE Adult Workforce, and builds leadership reports. He also supports Springpod, trains staff and contributes to Rhode Island’s AI Task Force.',
     label: 'Read about SkillsRI', url: '/work/prepareri/'
+  },
+  {
+    match: /skills?\b(?!\s*(?:ri\b|for rhode island))|tech(nical)? stack|programming languages|technologies|\bpython\b/i,
+    answer: 'Jack uses Swift and SwiftUI for iPhone apps, Python and PyTorch for computer vision, and SQL and Power BI for reporting. At work he builds application workflows with Microsoft Dataverse and Power Automate.',
+    label: 'View Resume (PDF)', url: '/resume'
   },
   {
     match: /romindr|anniversar|birthday/i,
