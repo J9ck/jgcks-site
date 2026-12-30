@@ -136,3 +136,40 @@ button:disabled {opacity: .5; cursor: default}
   .workforce-stats {grid-template-columns: 1fr; gap: 18px}
   .workforce-stats b {font-size: 1.6rem}
 }
+
+/* Keep the project scope and tools together before the technical walkthrough. */
+.case-stack {font: .86rem/1.65 var(--mono); margin-top: 18px; color: var(--accent); text-wrap: balance}
+.case-contact {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+  padding: 26px 0; border-top: 1px solid var(--line);
+}
+.case-contact h2 {margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.6rem); text-wrap: balance}
+.case-contact a {flex-shrink: 0}
+.case-contact svg {color: var(--accent)}
+.case .poses,.program-map {padding: 20px; background-color: color-mix(in srgb,var(--accent) 3%,var(--surface)); border: 1px solid var(--line); border-radius: 16px}
+.poses legend {background: var(--bg); border: 1px solid var(--line); padding: 6px 12px; border-radius: 6px}
+.case h2 {line-height: 1.22}
+.case p a,.case dd a {text-decoration: underline; text-underline-offset: .2em}
+.back {display: inline-flex; align-items: center; min-height: 44px}
+.top .btn {min-height: 44px}
+@media (max-width: 970px) {
+  .case .poses,.program-map {padding: 14px}
+  .poses span {font-size: .8rem}
+  .poses label {font-size: .9rem}
+}
+@media (max-width: 570px) {
+  .top {gap: 12px}
+  .case-stack {font-size: .8rem}
+  .case-contact {align-items: start; flex-direction: column; gap: 12px}
+  .case .poses {padding: 12px}
+  .case .next {flex-wrap: wrap; gap: 6px; padding-top: 18px}
+  .next a {min-height: 44px}
+  .workforce-outputs {gap: 6px}
+}
+@media (max-width: 370px) {
+  .top {gap: 8px}
+  .top .btn {gap: 4px}
+  .program-map {padding: 12px 10px}
+  .workforce-outputs {grid-template-columns: 1fr}
+  .watch-demo {display: block; margin-left: 0}
+}

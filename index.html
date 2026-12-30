@@ -71,23 +71,30 @@
       <button class="btn lab-button" data-dialog="lab" hidden><svg aria-hidden="true"><use href="/assets/icons.svg#flask"/></svg>Enter the Lab</button>
     </div>
   </header>
-  <main class="wrap">
+  <main class="home">
     <section class="hero" aria-label="Introduction">
       <div class="intro">
-        <div class="eyebrow">Software engineer <span>iOS &amp; computer vision</span></div>
+        <div class="eyebrow">Software engineer <span>Providence, RI</span></div>
         <h1>Jack Doyle<span aria-hidden="true">_</span></h1>
-        <p class="motto">MAKE THINGS PEOPLE LOVE</p>
-        <p>I’ve shipped <a href="https://apps.apple.com/us/developer/jack-doyle/id1872220985">three iPhone apps</a> and built a <a href="/work/asl-vision/">computer vision demo</a> that recognizes 250 ASL signs in real time. At Skills for Rhode Island’s Future, I build workforce data systems, automate applications and employer intake, and help staff turn program data into decisions.</p>
+        <p>I build workforce data systems at <a href="/work/prepareri/">SkillsRI</a>. I’ve shipped <a href="https://apps.apple.com/us/developer/jack-doyle/id1872220985">three iPhone apps</a> and built <a href="/work/asl-vision/">ASL Vision</a>, a computer vision demo that recognizes 250 signs in real time.</p>
         <div class="actions">
-          <a class="btn primary" href="/resume"><svg aria-hidden="true"><use href="/assets/icons.svg#file"/></svg>Resume<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
-          <a class="btn" href="https://github.com/J9ck"><svg aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/j9ck"><svg aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg>LinkedIn</a>
-          <a class="btn email" href="mailto:jack@jgcks.com" aria-label="Email Jack at jack@jgcks.com" title="Email jack@jgcks.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a>
+          <a class="btn primary" href="/resume">View résumé<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+          <a class="btn email" href="mailto:jack@jgcks.com" aria-label="Email Jack at jack@jgcks.com" title="Email jack@jgcks.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email me</a>
+          <a class="social" href="https://github.com/J9ck" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="/assets/icons.svg#github"/></svg></a>
+          <a class="social" href="https://www.linkedin.com/in/j9ck" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg></a>
         </div>
       </div>
-      <div class="portrait">
-        <img src="/me.png" width="500" height="500" fetchpriority="high" alt="Jack Doyle presenting at a microphone">
-      </div>
+      <figure class="portrait">
+        <div class="photo">
+          <picture>
+            <source type="image/webp" srcset="/assets/portrait.webp">
+            <img src="/me.png" width="500" height="500" fetchpriority="high" alt="Jack Doyle presenting at a microphone">
+          </picture>
+        </div>
+        <figcaption><span class="motto">Make things people love</span>
+          <button id="ascii" hidden aria-pressed="false" aria-label="ASCII portrait" title="Toggle ASCII portrait"><span aria-hidden="true">&lt;/&gt;</span> ASCII</button>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="work" aria-labelledby="work-title">
@@ -96,33 +103,45 @@
         <a href="#more">More work <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
       </div>
       <div class="projects">
-        <a class="project" href="/work/asl-vision/">
-          <h3>ASL Vision</h3>
-          <p>I built a computer vision demo that reads ASL fingerspelling and recognizes 250 signs in real time using a webcam.</p>
-          <div class="letters" aria-hidden="true">
-            <span><svg><use href="/assets/projects.svg#u"/></svg>U</span>
-            <span><svg><use href="/assets/projects.svg#v"/></svg>V</span>
+        <a class="project mint" href="/work/asl-vision/">
+          <div class="art">
+            <img src="/assets/lab-camera.webp" width="784" height="616" alt="">
+            <span>01 / Computer vision</span>
           </div>
+          <h3>ASL Vision <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></h3>
+          <p>I track 21 points on a hand to read fingerspelling through a webcam. For whole signs, I use a model that follows movement across frames.</p>
+          <div class="stack">Python · MediaPipe · PyTorch</div>
         </a>
-        <a class="project" href="/work/js-auditing/">
-          <h3>J &amp; S Auditing</h3>
-          <p>Steven Yoc and I shipped an iPhone app that turns receipts into spreadsheet data without entering each expense by hand.</p>
-          <div class="receipt-slip" aria-hidden="true">
-            <b>Demo Coffee Co.</b>
-            <span>Subtotal <span>$10.00</span></span>
-            <span>Tax <span>$0.70</span></span>
-            <strong>Total <span>$10.70</span></strong>
+        <a class="project violet" href="/work/js-auditing/">
+          <div class="art">
+            <img src="/assets/lab-scanner.webp" width="784" height="616" alt="">
+            <span>02 / iOS</span>
           </div>
+          <h3>J &amp; S Auditing <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></h3>
+          <p>Steven Yoc and I shipped an iPhone app that turns a stack of receipts into a spreadsheet, with tax and totals in separate columns.</p>
+          <div class="stack">SwiftUI · VisionKit · AWS Textract</div>
         </a>
-        <a class="project" href="/work/prepareri/">
-          <h3>SkillsRI</h3>
-          <p>I build the data systems behind statewide workforce programs, from PrepareRI’s application platform to employer intake, reporting, and small business technology.</p>
-          <div class="skills-metrics">
-            <span><b>1,200+</b> applications supported</span>
-            <span><b>$27,500+</b> incentives tracked</span>
+        <a class="project gold" href="/work/prepareri/">
+          <div class="art">
+            <img src="/assets/lab-laptop.webp" width="784" height="616" alt="">
+            <span>03 / Data systems</span>
           </div>
+          <h3>SkillsRI <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></h3>
+          <p>I’ve supported 1,200+ PrepareRI applications and built scoring tools that helped track $27,500+ in scholarships and incentives.</p>
+          <div class="stack">Dataverse · Power Apps · Power BI</div>
         </a>
       </div>
+      <button class="lab-callout" data-dialog="lab" hidden>
+        <span><strong>Inside the Lab <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></strong>
+        Explore my projects on a 3D workbench.</span>
+        <span class="instruments" aria-hidden="true">
+          <img src="/assets/lab-radio.webp" alt="" width="336" height="264" loading="lazy">
+          <img src="/assets/lab-terminal.webp" alt="" width="336" height="264" loading="lazy">
+          <img src="/assets/lab-phone.webp" alt="" width="336" height="264" loading="lazy">
+          <img src="/assets/lab-calculator.webp" alt="" width="336" height="264" loading="lazy">
+          <img src="/assets/lab-server.webp" alt="" width="336" height="264" loading="lazy">
+        </span>
+      </button>
     </section>
 
     <section id="more" class="lower">
@@ -134,7 +153,7 @@
         <a href="/romindr"><b>Romindr</b><span>Set reminders for birthdays and anniversaries. Your dates stay on your iPhone.</span><svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
         <a href="/cashin"><b>Cashin’</b><span>Log what you earn and spend on your iPhone to see your balance for the day.</span><svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
         <a href="https://ricradio.org"><b>Live radio</b><span>I built the website and connected the live stream for Rhode Island College’s 90.7 WXIN.</span><svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-        <a href="https://github.com/J9ck/LiamBFlynn"><b>Roommate AI</b><span>After my roommate transferred, I tried training a language model to talk like him.</span><svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        <div class="private-project"><b>Roommate AI</b><span>After my roommate transferred, I tried training a language model to talk like him. <small>Private repository</small></span></div>
         <a href="https://github.com/J9ck/human-embedded-technology"><b>Embedded tech</b><span>I experiment with NFC and RFID chips. With an NFC implant, I can trigger an iPhone shortcut with a tap.</span><svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
       </div>
       <div class="notes">
@@ -150,7 +169,7 @@
     </section>
 
     <section id="about" class="lower">
-      <div class="section-title"><h2>About me</h2></div>
+      <div class="section-title"><h2>About me</h2><a href="#experience">Experience <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
       <div class="bio">
         <div>
           <h3>Data &amp; Systems Developer</h3>
@@ -160,17 +179,17 @@
           <p>At <a href="/work/prepareri/">Skills for Rhode Island’s Future</a>, I build the systems that connect applicants, employers and staff. I lead PrepareRI’s move from Salesforce to Dataverse, develop Power Apps for reviewing applications and managing internships, and design shared data for PrepareRI, the Small Business Hub and CORE Adult Workforce.</p>
           <p>Outside work, I like learning languages. Keeping my Duolingo streak going got me thinking about how a computer might recognize a language you sign. That’s how I got started on <a href="/work/asl-vision/">ASL Vision</a>.</p>
           <p>I study computer science and artificial intelligence at Rhode Island College. I expect to graduate in May 2027.</p>
-          <a href="/resume">View Resume <svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+          <a href="/resume">View résumé <svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
         </div>
       </div>
       <div class="experience" id="experience">
         <details>
-          <summary>Data &amp; Systems Developer · SkillsRI</summary>
+          <summary><span>Data &amp; Systems Developer · SkillsRI</span><small>Aug 2026 – Present</small></summary>
           <p>August 2026 to present. I build application and enrollment workflows, automate intake with Power Automate, and manage employer and internship records. I set access permissions, release updates through separate development and production environments, and build Power BI reports for leadership.</p>
           <p>I also support Springpod career exploration, evaluate tools, train staff, and contribute to Rhode Island’s AI Task Force. <a href="/work/prepareri/">See my work at SkillsRI</a>.</p>
         </details>
         <details>
-          <summary>PrepareRI Fellow · SkillsRI</summary>
+          <summary><span>PrepareRI Fellow · SkillsRI</span><small>Jan – Aug 2026</small></summary>
           <p>January to August 2026. I started in student readiness through AmeriCorps and moved into software, data and IT work. I built Python Slack bots and scoring automations for scholarship and career challenges, supported events and internship placements for more than 200 high school juniors, and helped local businesses build an online presence through the Small Business Hub.</p>
           <p>I served as a technical advisor to Rhode Island’s AI Task Force, contributing to practical AI education and ethics initiatives. <a href="/work/prepareri/#fellowship">Read about my fellowship</a>.</p>
         </details>
@@ -230,27 +249,29 @@
     </section>
 
     <section id="contact" class="lower">
-      <div class="section-title"><h2>Get in touch</h2></div>
+      <h2>Get in touch<span aria-hidden="true">_</span></h2>
       <p>I’m looking for software engineering roles in iOS, computer vision, or data systems.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:jack@jgcks.com">jack@jgcks.com</a>
         <a class="btn" href="/meet">Schedule a call<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
+        <button class="copy" hidden>Copy email</button>
       </div>
+      <p id="copy-status" role="status"></p>
     </section>
   </main>
-  <footer class="wrap">© Jack Doyle <a href="#">Back to top ↑</a></footer>
+  <footer class="wrap"><img src="/assets/mark.svg" width="24" height="24" alt="">© Jack Doyle <a href="#">Back to top ↑</a></footer>
 
   <dialog id="lab" aria-labelledby="lab-title">
     <div class="lab-top">
       <h2 id="lab-title"><img src="/assets/mark.svg" width="30" height="30" alt="">The Lab</h2>
       <p id="lab-status" role="status">Choose a project or talk to Ziggy.</p>
       <form class="lab-actions" method="dialog">
-        <button type="button" class="btn close-lab" data-dialog="experiments" hidden>Experiments</button>
-        <button class="btn close-lab">Exit Lab <span aria-hidden="true">×</span></button>
+        <button type="button" class="btn" id="list-view" hidden>List view</button>
+        <button type="button" class="btn" data-dialog="experiments" hidden>Experiments</button>
+        <button class="btn close-lab" aria-label="Exit Lab">Exit <span aria-hidden="true">×</span></button>
       </form>
     </div>
     <div class="workbench">
-      <div id="bench"></div>
       <div class="lab-dock">
         <div class="tools" role="group" aria-label="Inspect a project" hidden>
           <button class="mint" aria-controls="lab-preview" aria-pressed="false" title="Camera · ASL Vision">
@@ -278,80 +299,112 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.1M6 17h.1M12 7h6m-6 10h6"/></svg>Home lab
           </button>
         </div>
-        <div id="lab-preview" aria-live="polite">
-          <article class="mint lab-asl">
-            <div>
-              <h3>ASL Vision</h3>
-              <figure class="lab-diagram">
-                <figcaption>Landmark diagram</figcaption>
-                <ol>
-                  <li>Frame</li>
-                  <li><svg viewBox="14 8 48 48" aria-hidden="true">
-                    <path d="m40 50-10-9-8-12m18 21-5-20-5-16m10 36 3-20 4-17m-7 37 9-17 1 6m-10 11 15-16-1 6M30 41l5-11h8l6 3 6 1"/>
-                    <path d="M40 50h0M30 41h0M22 29h0M35 30h0M30 14h0M43 30h0M47 13h0M49 33h0M50 39h0M55 34h0M54 40h0" stroke-width="5"/>
-                  </svg>Landmarks</li>
-                  <li>Prediction</li>
-                  <li>Text</li>
-                </ol>
-              </figure>
-            </div>
-            <div class="asl-links">
-              <a href="/work/asl-vision/">Read case study →</a>
-              <a href="https://asl.jgcks.com/">Try the live demo <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-            </div>
-          </article>
-          <article class="violet">
-            <div><h3>J &amp; S Auditing</h3><p>Watch me scan a receipt, then try the sample yourself.</p></div>
-            <a href="/work/js-auditing/">Read case study →</a>
-          </article>
-          <article class="gold">
-            <div><h3>SkillsRI</h3><p>I build workforce data systems, automate PrepareRI’s intake and enrollment, support employer management, and help staff report across programs.</p></div>
-            <a href="/work/prepareri/">Read case study →</a>
-          </article>
-          <article>
-            <div><h3>Ziggy</h3><p>Ask me how Jack built something or where to find his resume.</p></div>
-            <button data-dialog="ziggy">&gt; ask ziggy</button>
-          </article>
-          <article class="rose">
-            <div><h3>Romindr</h3><p>Pick a birthday or anniversary and set a reminder. I built it in SwiftUI and kept the dates on the device.</p></div>
-            <a href="/romindr">View on the App Store <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-          </article>
-          <article class="lime">
-            <div><h3>Cashin’</h3><p>I built a daily spending tracker in SwiftUI. Log a purchase or a paycheck and the screen changes color with your balance.</p></div>
-            <a href="/cashin">View on the App Store <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-          </article>
-          <article class="sky">
-            <div><h3>90.7 WXIN</h3><p>I built the website and connected the live audio stream for this student radio station. I also teach new hosts how to use the studio.</p></div>
-            <a href="https://ricradio.org">Listen live <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-          </article>
-          <article class="ice">
-            <div><h3>Home lab</h3><p>I use a server at home to try out operating systems and keep backups. It has 30 TB of storage.</p></div>
-            <a href="#home-lab">More about my setup →</a>
-          </article>
-        </div>
         <div class="view-controls" role="group" aria-label="Workbench view" hidden>
+          <button id="blueprint" aria-label="Blueprint" aria-pressed="false" title="Toggle blueprint">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10M12 2v10M2 17.5 12 12l10 5.5"/></svg>Blueprint
+          </button>
           <button data-view="left" title="Rotate left" aria-label="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 2 9l4 4M2 9h12a6 6 0 0 1 0 12h-2"/></svg></button>
           <button data-view="right" title="Rotate right" aria-label="Rotate right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 5 4 4-4 4m4-4H10a6 6 0 0 0 0 12h2"/></svg></button>
           <button data-view="out" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           <button data-view="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
-          <button data-view="reset" title="Reset view (Home)">Reset view</button>
+          <button data-view="reset" aria-label="Reset view" title="Reset view (Home)">Reset</button>
+        </div>
+      </div>
+      <div class="studio">
+        <div id="bench"></div>
+        <div class="inspector">
+          <div class="stepper" hidden>
+            <button data-step="-1" aria-label="Previous project">←</button>
+            <span id="instrument" role="status"></span>
+            <button data-step="1" aria-label="Next project">→</button>
+          </div>
+          <div id="lab-preview">
+            <article class="mint lab-asl">
+              <div>
+                <h3>ASL Vision</h3>
+                <p>My webcam demo reads fingerspelling and recognizes 250 signs.</p>
+                <figure class="lab-diagram">
+                  <figcaption>Landmark diagram</figcaption>
+                  <ol>
+                    <li>Frame</li>
+                    <li><svg viewBox="14 8 48 48" aria-hidden="true">
+                      <path d="m40 50-10-9-8-12m18 21-5-20-5-16m10 36 3-20 4-17m-7 37 9-17 1 6m-10 11 15-16-1 6M30 41l5-11h8l6 3 6 1"/>
+                      <path d="M40 50h0M30 41h0M22 29h0M35 30h0M30 14h0M43 30h0M47 13h0M49 33h0M50 39h0M55 34h0M54 40h0" stroke-width="5"/>
+                    </svg>Landmarks</li>
+                    <li>Prediction</li>
+                    <li>Text</li>
+                  </ol>
+                </figure>
+              </div>
+              <div class="asl-links">
+                <a href="/work/asl-vision/">Read case study →</a>
+                <a href="https://asl.jgcks.com/">Try the live demo <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+              </div>
+            </article>
+            <article class="violet">
+              <div><h3>J &amp; S Auditing</h3><p>Steven Yoc and I built an iPhone app that scans receipts into a spreadsheet. Watch me scan one, then try the sample.</p></div>
+              <a href="/work/js-auditing/">Read case study →</a>
+            </article>
+            <article class="gold">
+              <div><h3>SkillsRI</h3><p>I build workforce data systems, automate PrepareRI’s intake and enrollment, support employer management, and help staff report across programs.</p></div>
+              <a href="/work/prepareri/">Read case study →</a>
+            </article>
+            <article>
+              <div><h3>Ziggy</h3><p>Ask me how Jack built something or where to find his resume.</p></div>
+              <button data-dialog="ziggy">&gt; ask ziggy</button>
+            </article>
+            <article class="rose">
+              <div><h3>Romindr</h3><p>Pick a birthday or anniversary and set a reminder. I built it in SwiftUI and kept the dates on the device.</p></div>
+              <a href="/romindr">View on the App Store <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+            </article>
+            <article class="lime">
+              <div><h3>Cashin’</h3><p>I built a daily spending tracker in SwiftUI. Log a purchase or a paycheck and the screen changes color with your balance.</p></div>
+              <a href="/cashin">View on the App Store <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+            </article>
+            <article class="sky">
+              <div><h3>90.7 WXIN</h3><p>I built the website and connected the live audio stream for this student radio station. I also teach new hosts how to use the studio.</p></div>
+              <a href="https://ricradio.org">Listen live <svg class="small" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+            </article>
+            <article class="ice">
+              <div><h3>Home lab</h3><p>I use a server at home to try out operating systems and keep backups. It has 30 TB of storage.</p></div>
+              <a href="#home-lab">More about my setup →</a>
+            </article>
+          </div>
+          <button id="activate" class="btn" hidden></button>
         </div>
       </div>
     </div>
   </dialog>
 
   <dialog id="experiments" aria-labelledby="experiments-title">
+    <form method="dialog"><button class="close" autofocus aria-label="Close experiments">×</button></form>
     <h2 id="experiments-title">Lab experiments</h2>
-    <p>Two small builds I made to answer a question.</p>
+    <p>Try these small examples of how memory and compression work.</p>
     <section aria-labelledby="cache-experiment">
       <h3 id="cache-experiment">CPU cache simulator</h3>
       <p>Karina, Mohammed and I wrote a Java simulator that takes memory reads and writes and shows what the cache keeps or evicts. I wanted to see why reading the same address twice doesn’t always mean a cache hit. <a href="https://github.com/J9ck/CSCI313-Cache">Read the source →</a></p>
+      <div id="cache-demo" class="experiment" hidden>
+        <p>Try a two-slot cache. Each letter is a memory address. A miss loads that address and replaces the least recently used entry if both slots are full.</p>
+        <div class="slots" aria-hidden="true"><span>—</span><span>—</span></div>
+        <div class="switches" role="group" aria-label="Choose an address to read">
+          <button data-address="A">Read A</button><button data-address="B">Read B</button><button data-address="C">Read C</button><button data-address="">Reset</button>
+        </div>
+        <output>Try A, B, A, C. Which address gets evicted?</output>
+      </div>
     </section>
     <section aria-labelledby="compression-experiment">
       <h3 id="compression-experiment">Text compression for a chip in my hand</h3>
       <p>For my NLP capstone, I used byte pair encoding to fit more text on a tiny NFC chip. One 371-byte sample took 88 bytes to store, with the decoding dictionary kept off the chip.</p>
+      <div id="pairs-demo" class="experiment" hidden>
+        <p>In this sample, each step replaces the most frequent adjacent pair with a single token. Each token takes one byte, excluding the dictionary.</p>
+        <div class="tokens" aria-label="Encoded sample"></div>
+        <div class="switches">
+          <button id="merge-pair">Replace a pair</button><button id="reset-pairs">Reset</button>
+        </div>
+        <output></output>
+      </div>
     </section>
-    <form method="dialog"><button class="btn close-lab" autofocus>Back to Lab</button></form>
+    <form method="dialog"><button class="btn close-lab">Back to Lab</button></form>
   </dialog>
   <dialog id="ziggy" aria-labelledby="ziggy-title">
     <form method="dialog"><button class="close" aria-label="Close Ziggy">×</button></form>

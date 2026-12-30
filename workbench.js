@@ -16,7 +16,9 @@ export function workbench(stacked) {
     };
   });
   const vertices = [];
-  let id = 0;
+  // For movable parts, the last attribute is the travel along the local
+  // axis. The vertex shader animates them without rebuilding the mesh.
+  let id = 0, travel = 0;
   function point(x,y,z) {
     if (!id) return [x,y,z];
     const station = stations[id-1];
@@ -25,7 +27,7 @@ export function workbench(stacked) {
   }
   function face(a,b,c,d,color,light=1,material=0) {
     const rgb = [16,8,0].map(shift => ((color >> shift) & 255) * light / 255);
-    function vertex(p,u,v) { vertices.push(...p,...rgb,id,material,u,v); }
+    function vertex(p,u,v) { vertices.push(...p,...rgb,id,material,u,v,travel); }
     vertex(a,0,0); vertex(b,1,0); vertex(c,1,1);
     vertex(a,0,0); vertex(c,1,1); vertex(d,0,1);
   }
@@ -74,7 +76,7 @@ export function workbench(stacked) {
   }
   const ink = 0x151620, trim = 0x393943, steel = 0x777b88, mint = 0x63e9c2;
   const orange = 0xff8950, violet = 0xbe9bff, gold = 0xffb352;
-  const wood = 0x74412c;
+  const wood = 0x613926;
   const width = stacked ? 10.9 : 21;
   const depth = spacing * rows + 1;
   const back = -depth/2;
@@ -129,6 +131,7 @@ export function workbench(stacked) {
   const lens = (r,z,d,col) => disc(.04,1.81,z,r,d,col);
   lens(1.18,.76,.54,ink);
   lens(1.09,.91,.16,0x79ab9e);
+  travel = .28;
   lens(1.03,1.46,.58,0x252733);
   for (let i=0; i<6; i++) lens(1.049,1+i*.082,.03,trim);
   lens(.98,1.49,.045,mint);
@@ -140,6 +143,7 @@ export function workbench(stacked) {
   disc(-.22,2.12,1.65,.136,.03,0xb0efff);
   disc(-.42,1.98,1.66,.06,.04,0x75c0ce);
   disc(.37,1.52,1.65,.071,.03,mint);
+  travel = 0;
 
   // J & S Auditing · scanner, feed rollers and a strip of thermal paper.
   id = 2;
@@ -147,6 +151,7 @@ export function workbench(stacked) {
   housing(0,.99,0,3.84,1.26,3.26,.23,0x7750ac);
   housing(0,1.63,-.38,3.84,.48,2.49,.11,0xb18ae1);
   box(0,1.88,-.42,3.18,.08,.68,ink);
+  travel = -1.18;
   box(0,3.11,-.4,2.56,2.42,.064,0xffefdd);
   box(0,4.32,-.71,2.56,.075,.68,0xe2d2c2);
   box(0,4.16,-1,2.56,.28,.06,0xd7bfb0);
@@ -157,6 +162,7 @@ export function workbench(stacked) {
     box(.77,3.62-i*.22,-.358,.48,.061,.025,trim);
   }
   for (let i=0; i<18; i++) box(-.92+i*.11,2.28,-.358,i%3 ? .04 : .09,.3,.025,ink);
+  travel = 0;
   housing(0,.99,1.65,3.1,.42,.09,.17,0x342142);
   housing(0,.99,1.71,2.77,.105,.05,.052,0xe6abff);
   for (let i=0; i<3; i++) box(-1.26+i*.61,1.66,1.2,.48,.15,.43,i===0 ? mint : violet);
@@ -186,8 +192,10 @@ export function workbench(stacked) {
   for (let i=0; i<3; i++) disc(-1.64+i*.16,2.64,-1.03,.048,.014,[orange,gold,mint][i]);
   for (let i=0; i<6; i++) {
     const h = [.41,.64,.52,.85,1.0,1.39][i];
+    travel = h;
     box(-1.46+i*.304,.85+h/2,-1.032,.21,h,.04,i===5 ? gold : 0xb27136);
   }
+  travel = 0;
   box(-.69,.84,-1.046,1.97,.04,.045,steel);
   for (let i=0; i<3; i++) {
     disc(.62,2.05-i*.49,-1.036,.112,.05,[mint,violet,gold][i]);
@@ -207,7 +215,9 @@ export function workbench(stacked) {
   housing(0,2.25,.34,3.48,2.51,.23,.18,0x492936);
   box(0,2.25,.463,3.17,2.23,.05,0x281623,4);
   for (let i=-2; i<=2; i++) box(-.45-Math.abs(i)*.17,2.23+i*.17,.519,.19,.19,.065,orange);
+  travel = 1;
   box(.21,1.9,.519,.73,.16,.065,orange);
+  travel = 0;
   disc(1.42,.766,.357,.086,.045,mint);
   for (let i=0; i<9; i++) box(-1.44+i*.105,.77,.34,.05,.147,.035,0x6d332d);
   housing(0,.189,1.48,3.76,.20,1.41,.09,trim);
@@ -223,11 +233,15 @@ export function workbench(stacked) {
   housing(0,3.78,.275,.69,.16,.035,.08,ink);
   disc(.2,3.78,.304,.043,.023,0x394760);
   for (const side of [-1,1]) {
+    travel = .22;
     disc(.287*side,2.56,.29,.325,.025,rose);
+    travel = 0;
     box(side*1.086,2.95,.015,.036,.48,.075,rose);
   }
   const heart = (x,y) => point(x,y,.29);
+  travel = .22;
   face(heart(-.528,2.342),heart(0,1.79),heart(.528,2.342),heart(0,2.58),rose);
+  travel = 0;
   housing(0,1.34,.28,1.16,.096,.03,.046,0xffd1d9);
   housing(0,1.11,.28,.75,.067,.03,.032,rose);
   housing(0,.47,.28,.66,.055,.03,.025,0xffffff);
@@ -244,11 +258,14 @@ export function workbench(stacked) {
       if (lit.includes(segment)) box(x+dx*.12,y+dy*.12,z,dx ? .046 : .214,dx ? .21 : .042,.023,color);
     }
   }
+  travel = 1;
   [1,2,5,0].forEach((n,i) => digit(-.65+i*.47,2.79,.61,n,lime));
   disc(.04,2.56,.62,.034,.023,lime);
+  travel = 0;
   for (let row=0; row<4; row++) {
     for (let col=0; col<4; col++) {
       const x = (col-1.5)*.64, y = 2-row*.45;
+      travel = col === 3 && row === 3 ? -.084 : 0;
       housing(x,y,.55,.536,.35,.2,.08,col === 3 ? lime : row ? ink : 0x9caea6);
       const color = col===3 || !row ? ink : steel;
       box(x,y,.658,.15,.035,.02,color);
@@ -256,6 +273,7 @@ export function workbench(stacked) {
       if (col===3 && row===3) box(x,y-.08,.658,.15,.035,.02,color);
     }
   }
+  travel = 0;
 
   // WXIN · tabletop radio tuned to 90.7 FM.
   id = 7;
@@ -269,10 +287,12 @@ export function workbench(stacked) {
   const speaker = (r,z,color) => disc(-.77,1.57,z,r,.076,color);
   speaker(1.01,.857,sky);
   speaker(.955,.89,ink);
+  travel = .14;
   speaker(.8,.91,trim);
   speaker(.62,.953,0x21202d);
   speaker(.39,.976,ink);
   speaker(.275,1.003,steel);
+  travel = 0;
   housing(1.03,2.06,.815,1.42,.81,.084,.07,ink);
   [9,0,7].forEach((n,i)=>digit(.59+i*.42,2.06,.87,n,sky));
   disc(1.22,1.83,.88,.032,.02,sky);
@@ -289,12 +309,14 @@ export function workbench(stacked) {
   housing(0,1.64,1.26,3.35,2.89,.13,.105,ink);
   for (let i=0; i<4; i++) {
     const y=.65+i*.55;
+    travel = i === 2 ? .85 : 0;
     housing(0,y,1.36,3.1,.465,.13,.055,0x626d86);
     for (let j=0; j<14; j++) box(-1.28+j*.125,y,1.43,.05,.26,.04,ink);
     box(.97,y,1.43,.78,.24,.05,trim);
     disc(.8,y,1.47,.056,.025,i===2 ? gold : mint);
     disc(1.12,y,1.47,.056,.025,ice);
   }
+  travel = 0;
   for (let j=0; j<8; j++) {
     box(-1.31+j*.297,2.76,1.36,.23,.19,.08,steel);
     box(-1.31+j*.297,2.76,1.41,.19,.12,.04,ink);

@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="/case.css">
 </head>
 <body class="mint">
+  <a class="skip" href="#case">Skip to case study</a>
   <header>
     <div class="wrap top">
       <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
@@ -44,12 +45,13 @@
       <a class="btn" href="/resume">Resume<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
     </div>
   </header>
-  <main class="wrap case">
+  <main id="case" class="wrap case">
     <div class="case-hero vision-intro">
       <div>
         <div class="eyebrow">01 / Computer vision</div>
         <h1>ASL Vision</h1>
         <p>I built a webcam demo that can read fingerspelling and recognize 250 signs in American Sign Language (ASL). Early on, just turning on a light could throw off a prediction.</p>
+        <div class="case-stack">Python · MediaPipe · PyTorch</div>
         <a class="btn primary" href="https://asl.jgcks.com/">Try the live demo<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
         <p class="note">Opens asl.jgcks.com and requires camera access.</p>
       </div>
@@ -118,6 +120,10 @@
       <p>The hand tracker still needs a clear view. If your pinky leaves the frame halfway through a J, I lose the hook. And if you sign a word the model hasn’t learned, it can guess a familiar one instead. ASL Vision is a prototype with a limited vocabulary. It can’t replace a qualified ASL interpreter.</p>
     </section>
 
+    <div class="case-contact">
+      <h2>Have a question about this project?</h2>
+      <a href="/#contact" class="btn">Get in touch <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+    </div>
     <div class="next">
       <a class="back" href="/#work">← All work</a>
       <a href="/work/js-auditing/">Next <strong>J &amp; S Auditing →</strong></a>

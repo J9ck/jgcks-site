@@ -5,43 +5,79 @@ const experiments = document.querySelector('#experiments');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const bench = document.querySelector('#bench');
 const status = document.querySelector('#lab-status');
-
 const tools = lab.querySelector('.tools');
 const controls = lab.querySelector('.view-controls');
 const buttons = [...tools.querySelectorAll('button')];
 const previews = [...lab.querySelectorAll('#lab-preview article')];
-let scene;
+const listView = lab.querySelector('#list-view');
+const blueprint = lab.querySelector('#blueprint');
+const stepper = lab.querySelector('.stepper');
+const inspector = lab.querySelector('.inspector');
+const activate = lab.querySelector('#activate');
+const actions = ['Focus lens', 'Feed paper', 'Refresh chart', 'Move cursor',
+  'Pulse heart', 'Press equals', 'Pulse speaker', 'Slide drive'];
+let scene, active = -1, request = 0;
 
-function shortcuts() {
+function shortcuts(unavailable = false) {
+  request++;
   scene?.dispose();
   scene = null;
   bench.replaceChildren();
-  lab.classList.remove('exploring');
-  controls.hidden = tools.hidden = true;
+  lab.classList.remove('exploring', 'inspecting');
+  controls.hidden = tools.hidden = stepper.hidden = activate.hidden = true;
+  listView.hidden = unavailable;
+  listView.textContent = '3D view';
+  blueprint.setAttribute('aria-pressed', 'false');
   previews.forEach(item => { item.hidden = false; });
-  status.textContent = 'Choose a project or talk to Ziggy.';
+  inspector.style.removeProperty('--accent');
+  lab.scrollTop = inspector.scrollTop = 0;
+  status.textContent = unavailable ? '3D is unavailable. All projects are listed below.' : 'Choose a project or talk to Ziggy.';
 }
 
 function preview(index) {
+  if (!scene) return;
+  if (index < 0 && inspector.contains(document.activeElement)) buttons[active]?.focus();
+  active = index;
+  lab.classList.toggle('inspecting', active >= 0);
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
   previews.forEach((item, i) => { item.hidden = i !== index; });
+  stepper.hidden = index < 0;
+  activate.hidden = index < 0 || motion.matches;
+  if (index >= 0) {
+    const color = getComputedStyle(buttons[index]).getPropertyValue('--accent').trim();
+    inspector.style.setProperty('--accent', color);
+    activate.textContent = actions[index];
+    const title = previews[index].querySelector('h3').textContent;
+    lab.querySelector('#instrument').textContent = (index + 1) + ' / ' + buttons.length + ' · ' + title;
+    inspector.scrollTop = 0;
+  }
   scene.focus(index);
 }
 
+const adjacent = (index, step) => (index + step + buttons.length) % buttons.length;
 buttons.forEach((button, index) => {
-  button.addEventListener('click', () => preview(index));
+  button.addEventListener('click', () => preview(index === active ? -1 : index));
   button.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    const step = event.key === 'ArrowLeft' ? -1 : 1;
-    const next = (index + step + buttons.length) % buttons.length;
+    const next = adjacent(index, event.key === 'ArrowLeft' ? -1 : 1);
     buttons[next].focus();
     preview(next);
   });
 });
+stepper.addEventListener('click', event => {
+  const step = event.target.closest('button')?.dataset.step;
+  if (step) preview(adjacent(active, Number(step)));
+});
+activate.addEventListener('click', () => scene?.activate());
+blueprint.addEventListener('click', () => {
+  const enabled = blueprint.getAttribute('aria-pressed') !== 'true';
+  blueprint.setAttribute('aria-pressed', enabled);
+  scene?.blueprint(enabled);
+});
 
 function moveCamera(action) {
-  if (!scene) return;
+  if (!scene || !action) return;
   if (action === 'reset') preview(-1);
   else scene.move(action);
 }
@@ -59,45 +95,115 @@ lab.addEventListener('keydown', event => {
 });
 
 async function showBench() {
-  if (motion.matches) return shortcuts();
+  const id = ++request;
   if (scene) return;
   try {
     const { buildBench } = await import('./lab.js');
-    if (motion.matches || !lab.open || scene) return;
-    controls.hidden = tools.hidden = false;
+    if (!lab.open || id !== request) return;
+    controls.hidden = tools.hidden = listView.hidden = false;
+    listView.textContent = 'List view';
     lab.classList.add('exploring');
-    previews.forEach(item => { item.hidden = true; });
+    lab.scrollTop = 0;
     status.textContent = matchMedia('(pointer: coarse)').matches
       ? 'Drag to rotate · Pinch to zoom · Tap to inspect'
       : 'Drag to rotate · Scroll to zoom · Click to inspect';
-    scene = buildBench(bench, buttons, preview, shortcuts);
+    scene = buildBench(bench, buttons, preview, () => shortcuts(true), motion);
     preview(-1);
   } catch {
-    shortcuts();
+    shortcuts(true);
   }
 }
 
-lab.addEventListener('close', shortcuts);
-// Leave the modal before following an on-page link, including in the plain list.
+listView.addEventListener('click', () => scene ? shortcuts() : showBench());
+lab.addEventListener('close', () => {
+  if (lab.open) return;
+  shortcuts();
+  if (location.hash === '#lab') history.replaceState(history.state, '', location.pathname + location.search);
+});
 lab.querySelector('a[href="#home-lab"]').addEventListener('click', () => lab.close());
 
 if (typeof lab.showModal === 'function') {
   for (const button of document.querySelectorAll('[data-dialog]')) {
     button.hidden = false;
+    button.setAttribute('aria-haspopup', 'dialog');
     button.addEventListener('click', () => {
       if (button.dataset.dialog === 'lab') {
         lab.showModal();
-        showBench();
+        if (motion.matches) shortcuts();
+        else showBench();
       } else if (button.dataset.dialog === 'experiments') {
         experiments.showModal();
+        import('./experiments.js').catch(() => {}); // The project notes work on their own.
       } else {
         ziggy.showModal();
       }
     });
   }
+  // A direct link can open the workbench without adding a history entry
+  // every time someone uses the dialog on the homepage.
+  function followLabLink() {
+    if (location.hash === '#lab' && !lab.open) document.querySelector('.lab-button').click();
+  }
+  window.addEventListener('hashchange', followLabLink);
+  followLabLink();
   motion.addEventListener('change', () => {
-    if (motion.matches) shortcuts();
-    else if (lab.open) showBench();
+    if (!lab.open) return;
+    // Respect the current view and selection when the system setting changes.
+    if (scene) preview(active);
+  });
+}
+
+// Render the optional text portrait once, only after an explicit request.
+const photo = document.querySelector('.portrait img');
+const ascii = document.querySelector('#ascii');
+const art = document.createElement('canvas');
+art.setAttribute('aria-hidden', 'true');
+function drawPortrait() {
+  const palette = ' .:-=+*#%@';
+  const sample = document.createElement('canvas');
+  sample.width = 144;
+  sample.height = 100;
+  const source = sample.getContext('2d');
+  source.drawImage(photo, 0, 0, sample.width, sample.height);
+  const pixels = source.getImageData(0, 0, sample.width, sample.height).data;
+  art.width = sample.width * 10;
+  art.height = sample.height * 14;
+  const ctx = art.getContext('2d');
+  ctx.fillStyle = '#100e0e';
+  ctx.fillRect(0, 0, art.width, art.height);
+  ctx.font = 'bold 15px monospace';
+  for (let i = 0; i < pixels.length; i += 4) {
+    const value = (pixels[i] * .4 + pixels[i+1] * .5 + pixels[i+2] * .1) / 255;
+    ctx.fillStyle = value > .52 ? '#ffdeac' : value > .14 ? '#ff9359' : '#bc6639';
+    ctx.fillText(palette[Math.min(9, Math.floor(Math.sqrt(value) * 11))], (i/4 % sample.width)*10, Math.floor(i/4/sample.width)*14 + 13);
+  }
+}
+if (art.getContext('2d')) {
+  const ready = () => { ascii.hidden = !photo.naturalWidth; };
+  if (photo.complete) ready();
+  else photo.addEventListener('load', ready, {once: true});
+  ascii.addEventListener('click', () => {
+    if (!art.isConnected) {
+      drawPortrait();
+      photo.closest('.photo').append(art);
+      art.hidden = true;
+    }
+    art.hidden = !art.hidden;
+    ascii.setAttribute('aria-pressed', String(!art.hidden));
+  });
+}
+
+const copy = document.querySelector('#contact .copy');
+if (navigator.clipboard?.writeText) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const feedback = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText('jack@jgcks.com');
+      feedback.textContent = 'Email address copied.';
+    } catch {
+      feedback.textContent = 'Couldn’t copy automatically. Select the email address to copy it.';
+    }
   });
 }
 
@@ -166,8 +272,8 @@ const profile = [
   },
   {
     match: /roommate|\bllm\b/i,
-    answer: 'After his roommate transferred, Jack trained a language model to imitate how he talked.',
-    label: 'See the project', url: 'https://github.com/J9ck/LiamBFlynn'
+    answer: 'After his roommate transferred, Jack tried training a language model to imitate how he talked.',
+    label: 'See more work', url: '/#more'
   },
   {
     match: /nfc|rfid|implant|embedded/i,
@@ -216,8 +322,9 @@ const profile = [
     label: 'View Resume (PDF)', url: '/resume'
   },
   {
-    match: /contact|hire|email|hiring|meet|reach/i,
-    answer: 'Jack is looking for software engineering roles. Email jack@jgcks.com or use the scheduling link in Contact.',
+    question: 'What roles is Jack looking for?',
+    match: /contact|hire|email|hiring|meet|reach|roles?\b|job\b|available for work/i,
+    answer: 'Jack is looking for software engineering roles in iOS, computer vision or data systems. Email jack@jgcks.com or use the scheduling link in Contact.',
     label: 'Contact Jack', url: '/#contact'
   },
   {

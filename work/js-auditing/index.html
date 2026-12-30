@@ -38,6 +38,7 @@
   <script defer src="/receipt.js"></script>
 </head>
 <body class="violet">
+  <a class="skip" href="#case">Skip to case study</a>
   <header>
     <div class="wrap top">
       <a class="logo" href="/" aria-label="Jack Doyle home"><img src="/assets/mark.svg" width="30" height="30" alt="">jgcks</a>
@@ -45,12 +46,13 @@
       <a class="btn" href="/resume">Resume<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
     </div>
   </header>
-  <main class="wrap case">
+  <main id="case" class="wrap case">
     <div class="case-hero audit-intro">
       <div>
         <div class="eyebrow">02 / iOS · Document processing</div>
         <h1>J &amp; S Auditing</h1>
         <p>Steven Yoc and I turned a class project into an iPhone app for small business owners. Scan a stack of receipts and export the purchases to a spreadsheet without typing in each total.</p>
+        <div class="case-stack">SwiftUI · VisionKit · AWS Textract</div>
         <a class="btn primary" href="https://apps.apple.com/us/app/j-s-auditing/id6837369265">View on the App Store<svg aria-hidden="true" class="small"><use href="/assets/icons.svg#external"/></svg></a>
         <a class="watch-demo" href="#app-demo">Watch demo ↓</a>
       </div>
@@ -127,6 +129,10 @@ DEMO COFFEE CO.,<wbr>2026-03-12,<wbr>10.00,<wbr>0.70,<wbr>10.70</code></pre>
       <p>I’d still check the total against the receipt. A faint decimal point is easy for text recognition software to miss. In the example above, the $10.00 subtotal plus $0.70 in tax should match the $10.70 total in the CSV.</p>
     </section>
 
+    <div class="case-contact">
+      <h2>Have a question about this project?</h2>
+      <a href="/#contact" class="btn">Get in touch <svg aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+    </div>
     <div class="next">
       <a class="back" href="/#work">← All work</a>
       <a href="/work/prepareri/">Next <strong>SkillsRI →</strong></a>
